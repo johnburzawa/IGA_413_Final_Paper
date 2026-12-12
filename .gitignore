@@ -1,0 +1,25 @@
+# Python environment: specific to one machine; rebuild it with the steps in README.md
+.venv/
+
+# Files Python creates on its own
+__pycache__/
+*.pyc
+
+# Output of test runs (--dry-run)
+*_DRYRUN.xlsx
+
+# Folder settings macOS creates
+.DS_Store
+
+# Raw PSC filings (722 MB): too large for GitHub. Download them from the PSC's
+# Electronic Records Filing system, docket 5-CE-146.
+data/ERF Download 2026-11-16-115507/
+
+# The project lead's own hand-coding calibration check: kept private
+Hand-coding sample/
+
+# Excel lock files left while a workbook is open
+~$*
+
+# Full data with commenters' street addresses: stays on this Mac only
+data/private/
