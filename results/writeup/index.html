@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHC comment analysis write-up</title>
+<meta name="claude:search" content="A textbook-style write-up of exploratory and statistical analyses of public comments on an electricity transmission line permit. Each section states the question, the method, the definitions and why it matters, with numbered figures, key-concept boxes and equations in the style of an early-2000s econometrics textbook. Also a qualitative content analysis report, research notes or methods appendix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#12161b);--ink:light-dark(#1a1a1a,#e8e6e1);--mute:light-dark(#5b6168,#a3aab2);
+--spot:light-dark(#1d4f86,#8cb8e8);--tint:light-dark(#e9f0f8,#1b2633);--tint2:light-dark(#f4f4f1,#1a1d21);--rule:light-dark(#1a1a1a,#cfd3d8);--hair:light-dark(#c9ced4,#3a424b);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "STIX Two Text","Times New Roman",Times,serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:0 max(20px,4vw) 80px}
+h1,h2,h3,h4,.cap,.lg,.bl,.kc h4,nav,th,.sum td,.tag,small,.note{font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif}
+header{background:var(--spot);color:light-dark(#fff,#0f1419);padding:48px max(20px,4vw) 36px}
+header div{max-width:860px;margin:0 auto}
+header p.k{margin:0 0 10px;font:600 15px "Source Sans 3",sans-serif;opacity:.85}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 14px;font-weight:700}
+header p{max-width:62ch;margin:0;font-size:18px}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px}
+nav a{color:var(--spot);text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+h2{font-size:28px;line-height:1.15;margin:64px 0 6px;padding-top:14px;border-top:3px solid var(--rule)}
+h2 .n,h3 .n{color:var(--spot);margin-right:.4em}
+h3{font-size:21px;margin:40px 0 4px;line-height:1.2}
+h4{font-size:16px;margin:22px 0 4px;color:var(--spot)}
+p{margin:0 0 14px}
+.qa{border-left:4px solid var(--spot);padding:4px 0 4px 16px;margin:16px 0 18px}
+.qa p{margin:0 0 6px}
+.kc{background:var(--tint);margin:22px 0;padding:0 18px 12px;border-top:3px solid var(--spot)}
+.kc h4{margin:0 -18px 10px;padding:8px 18px;background:var(--spot);color:light-dark(#fff,#0f1419);font-size:15px}
+.kc p:last-child{margin-bottom:4px}
+.eq{display:flex;align-items:center;gap:12px;margin:14px 0;font-style:italic;overflow-x:auto}
+.eq span:first-child{flex:1;text-align:center;white-space:nowrap}.eq span:last-child{font-style:normal;color:var(--mute)}
+figure{margin:26px 0 30px;padding:14px 0 6px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cap{font-size:15px;margin:0 0 12px;line-height:1.35}.cap b{color:var(--spot)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.4}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:0 0 10px;color:var(--mute)}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.br{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 12px;align-items:center;margin:7px 0}
+.bl{font-size:14px;line-height:1.2}.bl small{color:var(--mute)}
+.bw{display:flex;align-items:center;gap:6px;height:15px;margin:2px 0}
+.b{height:100%;border-radius:0 4px 4px 0;min-width:2px;flex:none}
+.bw span{font:13px "Source Sans 3",sans-serif;color:var(--ink)}
+.st{display:flex;height:26px;gap:2px}
+.st div{display:flex;align-items:center;justify-content:center;font:600 12px "Source Sans 3",sans-serif;overflow:hidden}
+.st div:last-child{border-radius:0 4px 4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:4px 0}
+th{font-weight:600;font-size:13px;text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+thead tr:first-child th{border-top:2px solid var(--rule)}
+td{padding:5px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tbody tr:last-child td{border-bottom:2px solid var(--rule)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.heat td.num{text-align:center;font-family:"Source Sans 3",sans-serif;font-size:14px}
+.sum td{font-size:14px}.sum td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:3px;white-space:nowrap}
+.g1{background:light-dark(#d8ecdf,#1f3a2a);color:light-dark(#1d5a33,#9fd8b2)}.g2{background:light-dark(#fbeccc,#3d3117);color:light-dark(#7a5208,#f0cd85)}.g3{background:light-dark(#f6dcd4,#3e2620);color:light-dark(#8a2f15,#f0b4a0)}
+.place{background:var(--tint2);padding:12px 16px;margin:18px 0;border:1px solid var(--hair)}
+.place p{margin:0 0 6px}.place p:last-child{margin:0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:12px "Source Sans 3",sans-serif;fill:var(--ink)}
+svg .ax{stroke:var(--hair)}svg .mu{fill:var(--mute)}
+.status{background:var(--tint2);border:1px solid var(--hair);padding:12px 16px;margin:24px 0;font-size:15px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:13px/1.3 "Source Sans 3",sans-serif;padding:5px 8px;border-radius:4px;opacity:0;max-width:260px;z-index:9}
+[data-t]{cursor:default}
+a{color:var(--spot)}
+@media(max-width:600px){.br{grid-template-columns:minmax(0,1fr)}.bl{margin-top:6px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:600 12px "Source Sans 3",sans-serif;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div>
+<p class="k">IGA-413 · Cardinal–Hickory Creek, PSC docket 5-CE-146 · Working notes, December 13, 2026</p>
+<h1>What 1,308 public comments say about why the line was hard to build</h1>
+<p>The objections the state hearing received were about the regional need for the line, how its costs and benefits were spread across the region, and who decides. The route was the one thing the state could change. When the forum changed in 2021, the same people changed their arguments to fit it.</p>
+</div></header>
+<main>
+<nav class="scroll">
+<a href="#summary">Summary</a><a href="#ch1">1 Data and counting</a><a href="#ch2">2 Descriptive findings</a><a href="#ch3">3 Statistical tests</a><a href="#ch4">4 Validation</a><a href="#ch5">5 What generalizes</a>
+</nav>
+
+<div class="status"><b>Status of every number here.</b> All results come from first-pass codes that Claude Haiku 5.5 assigned under codebook v3, and no person has reviewed them yet. Treat them as leads to check against the 20 hand-coded filings (chapter 4), not as findings to cite. Shares count each form letter once unless a figure says otherwise.</div>
+
+<section id="summary">
+<h2><span class="n">0</span>Summary of results</h2>
+<p>The research question has two parts: why siting was hard, and whether the reasons are particular to this Wisconsin case. The table lists every analysis run so far. For each, it gives the headline, how strong the evidence is, whether the pattern is likely to hold in other cases, and where it could go in the paper. Chapter 5 brings these together.</p>
+<div class="scroll">
+<table class="sum stack">
+<thead><tr><th>Entry</th><th>Headline</th><th>Evidence</th><th>Likely to generalize?</th><th>Suggested place in paper</th></tr></thead>
+<tbody>
+<tr><td>2.1</td><td>Questioning need is the most common argument (58%), ahead of scenery</td><td>Descriptive</td><td><span class="tag g1">Structural</span></td><td>Findings: diagnosis</td></tr>
+<tr><td>2.2</td><td>Landowners on the route describe harms but rarely ask for compensation (4%)</td><td>Descriptive</td><td><span class="tag g2">Mechanism general</span></td><td>Reforms: host benefits</td></tr>
+<tr><td>2.3</td><td>Closeness to the line changes which harms people name</td><td>Descriptive</td><td><span class="tag g1">Structural</span></td><td>Findings; Equity</td></tr>
+<tr><td>2.4</td><td>In 2021, opposition shifted from substance to process</td><td>Descriptive</td><td><span class="tag g3">Case-specific event</span></td><td>Findings: legitimacy</td></tr>
+<tr><td>2.5</td><td>Comments in 2019 came at deadlines; comments in 2021 came in a burst</td><td>Descriptive</td><td><span class="tag g2">Mechanism general</span></td><td>Case and data</td></tr>
+<tr><td>2.6</td><td>157 people wrote 37% of web comments</td><td>Descriptive</td><td><span class="tag g1">Structural</span></td><td>Methods; Limitations</td></tr>
+<tr><td>2.7</td><td>The 20 supporters live far from the route and argue climate</td><td>Descriptive</td><td><span class="tag g1">Structural</span></td><td>Findings: who is absent</td></tr>
+<tr><td>3.1</td><td>Route landowners name local harms; regional residents argue need and cost</td><td>Regression</td><td><span class="tag g1">Structural</span></td><td>Findings: core result</td></tr>
+<tr><td>3.2</td><td>The same 47 people reframed their arguments in 2021</td><td>Paired test</td><td><span class="tag g2">Mechanism general</span></td><td>Findings: legitimacy</td></tr>
+<tr><td>3.3</td><td>Arguments come in four bundles, and each matches a different reform</td><td>Clustering</td><td><span class="tag g2">Mechanism general</span></td><td>Reforms: bridge</td></tr>
+<tr><td>3.4</td><td>Commenters answer the question each comment window asked</td><td>Window comparison</td><td><span class="tag g1">Structural</span></td><td>Reforms: process design</td></tr>
+<tr><td>3.5</td><td>Wisconsin pays 11% of the cost but supplies 89% of the comments</td><td>Descriptive and record</td><td><span class="tag g1">Structural</span></td><td>Equity</td></tr>
+<tr><td>4.1</td><td>Model against hand coding: script ready, waiting on the hand codes</td><td>Pending</td><td>n/a</td><td>Methods appendix</td></tr>
+</tbody></table></div>
+<p class="note">Structural: the pattern follows from how interstate lines are planned, paid for and sited, so it should recur wherever those rules apply. Mechanism general: the mechanism should recur, but its size here reflects local conditions. Case-specific: tied to an event unique to this docket, though it may illustrate a general risk.</p>
+</section>
+
+<section id="ch1">
+<h2><span class="n">1</span>The data and the counting rules</h2>
+<p>Every later number depends on three choices: what counts as one comment, which filings were coded and by whom, and how the comment periods are split.</p>
+
+<h3><span class="n">1.1</span>The corpus</h3>
+<p>The docket holds 1,308 public filings: 1,108 from the 2018–2019 review, 198 from the 2021–2022 reopening, and 2 from 2024. Claude Haiku 5.5 coded 1,179 of them. Another 84 are over 12,000 characters and are set aside for hand coding, and 45 have no reliable text, such as scans that could not be read.</p>
+<figure><p class="cap"><b>Figure 1.1</b> What happened to the 1,308 filings</p><div id="fig11"></div>
+<p class="note">The 84 long filings hold most of the organizational, local-government and party voices, so the coded set mostly describes individuals filing web comments.</p></figure>
+
+<h3><span class="n">1.2</span>Form letters count once</h3>
+<div class="kc"><h4>Key concept 1.1 · Form-letter group</h4>
+<p>Two filings belong to the same group if they share a normalized sentence of 15 words or more. A group needs at least three web filings. Groups are merged with a union-find pass, so A–B and B–C overlaps put A, B and C in one group. The process found 24 groups covering 152 filings.</p>
+<p>Each group then counts as one filing: its earliest copy, so its text is analysed once. This keeps an organized campaign from weighing 30 times as much as a person writing in their own words. It also changes what is being measured, from how many filings raised something to how many distinct texts did.</p></div>
+<figure><p class="cap"><b>Figure 1.2</b> The 24 form-letter groups, by number of copies</p><div id="fig12"></div>
+<p class="note">T05 (8 copies, median 4,377 words) is long filings that quote the same passages, not a true form letter. Its copies stay grouped for now.</p></figure>
+<p>Form letters matter much more in 2021. They are 9% of 2018–2019 filings and 26% of 2021–2022 filings. After counting each form letter once, the analysis base is 1,062 model-coded filings: 926 from 2018–2019, 134 from 2021–2022 and 2 from 2024.</p>
+
+<h3><span class="n">1.3</span>What the codes are</h3>
+<p>Each filing gets one stance, a set of issue codes (46 codes in 7 families, marked mentioned or primary), one tie to the land, a justice frame, the actions it requests, the evidence it uses, and its specificity. The <i>unit of analysis</i> is one filing. People who filed several times are handled separately in 2.6 and 3.2.</p>
+<div class="kc"><h4>Key concept 1.2 · Tie to the land</h4>
+<p>This is the filer's own statement of how they relate to the route. It is coded into five groups. <i>On or next to route</i>: the line crosses or abuts their land. <i>Near route</i>: they live close by. <i>Region</i>: they live in the region, have family ties there, or represent an area. <i>Visitor</i>: they come to the area for recreation. <i>No tie stated</i>: the filing says nothing about it. The measure is self-reported, not mapped from addresses, so <i>No tie stated</i> mixes distant residents with neighbours who did not mention where they live.</p></div>
+</section>
+
+<section id="ch2">
+<h2><span class="n">2</span>Descriptive findings</h2>
+<p>These seven entries are shares and cross-tabulations with no model behind them. Their job is to show what is in the record, and they suggest the tests in chapter 3.</p>
+
+<h3 id="e21"><span class="n">2.1</span>Need, not scenery, is the lead argument</h3>
+<div class="qa"><p><b>Question.</b> What do commenters object to most?</p><p><b>Headline.</b> The model codes find the need for the line questioned in 58% of filings, and as the primary concern in 33%. Landscape is mentioned in 46% and is primary in 16%. The keyword flags in the original dataset had it the other way round: scenery 62%, need 41%.</p></div>
+<h4>Method</h4>
+<p>Shares of the 1,062 filings carrying each issue code, once as mentioned anywhere and once as the filing's single primary issue. The two keyword flags come from simple word matching in the original dataset, on the same filings.</p>
+<div class="kc"><h4>Key concept 2.1 · Mentioned versus primary</h4>
+<p>A code is <i>mentioned</i> if the filing raises the issue at all. It is <i>primary</i> if it is the issue the filing spends the most words on; each filing has exactly one. Mentions measure how widely an argument is shared, and the primary issue measures what the filing is mainly about. The gap between them tells whether an issue is usually the main point (need) or usually a supporting one (property values, bills).</p></div>
+<figure><p class="cap"><b>Figure 2.1</b> The twelve most common issue codes: share of filings mentioning each, and share where it is primary</p><div id="fig21"></div></figure>
+<figure><p class="cap"><b>Figure 2.2</b> Keyword flags against model codes for the two leading issues</p><div id="fig22"></div>
+<p class="note">Keywords count the words "view", "bluff" or "beautiful" even when they are used in passing. The model reads the argument. Neither has been checked by a person yet.</p></figure>
+<h4>Why it matters</h4>
+<p>Need was decided outside the state proceeding: MISO selected the line in 2011 as one of 17 Multi-Value Projects. The commenters' most common argument was the one the PSC was least able to reopen, yet only 0.8% of filings name that limit (the <i>scope of review</i> code). This is the first sign of a mismatch between the question asked and the forum that hears it.</p>
+<p><b>Caution.</b> In a spot check of five filings coded need-primary with no need keyword, about three were mainly about land or place. The model may over-assign need as primary, so check this against the hand codes before relying on it.</p>
+<div class="place"><p><b>Recommended place.</b> Findings: the opening diagnostic result, paired with the MISO background. One sentence in the introduction can preview it.</p><p><b>Generalizable?</b> Structural. Any line chosen in regional planning and permitted by a state will draw a need argument the state forum cannot settle.</p></div>
+
+<h3 id="e22"><span class="n">2.2</span>Compensation is nearly absent, even among landowners on the route</h3>
+<div class="qa"><p><b>Question.</b> What do the people who would host the line ask the regulator to do?</p><p><b>Headline.</b> Among 2018–2019 filers whose land is on or next to the route, 75% ask for denial, 26% for a reroute and 4% for compensation or mitigation. Across all filings, host-community benefits appear in 0.4% and easement payments in 0.8%.</p></div>
+<h4>Method</h4>
+<p>The <i>requested action</i> field allows several answers. The figure shows the share of each tie-to-the-land group making each request, for the 926 filings from 2018–2019.</p>
+<figure><p class="cap"><b>Figure 2.3</b> Requested actions by tie to the land, 2018–2019</p><div id="fig23"></div>
+<p class="note">Group sizes: on or next to route 139, near route 96, region 299, visitor 33, no tie stated 359. Requests can overlap, so shares do not sum to 100%.</p></figure>
+<h4>Why it matters</h4>
+<p>Host-benefit and compensation reforms are common proposals for faster siting. The record shows that hosts describe harms a benefit could answer (property, health, farms; see 2.3), but they did not ask for one. A compensation reform would respond to harms they described, not to something they requested. There are two readings. Payment may not be what hosts want. Or compensation is negotiated privately in easement talks, so it never reaches a public comment. The paper should say which reading it adopts.</p>
+<div class="place"><p><b>Recommended place.</b> The reforms chapter, where a host-benefits proposal is weighed. Use it to argue that such a reform has to be designed with hosts, not assumed to be wanted.</p><p><b>Generalizable?</b> The mechanism is general: public dockets are a forum for opposing a project, and bargaining happens elsewhere. How small the share is may reflect Wisconsin's easement practice.</p></div>
+
+<h3 id="e23"><span class="n">2.3</span>Closeness to the line changes which harms are named</h3>
+<div class="qa"><p><b>Question.</b> Do people close to the line argue differently from people farther away?</p><p><b>Headline.</b> Hosts name property, health, farms and eminent domain. Regional residents and visitors name landscape, tourism and alternatives. A majority in every group questions need.</p></div>
+<h4>Method</h4>
+<p>A cross-tabulation of issue codes by tie to the land, 2018–2019. The shading runs from white (0%) to full blue (85%).</p>
+<figure><p class="cap"><b>Figure 2.4</b> Share of each group raising each issue, 2018–2019</p><div class="scroll" id="fig24"></div></figure>
+<h4>Why it matters</h4>
+<p>The opposition was not one public with one complaint. People near the line describe concrete, private, compensable harms. People farther away make public-interest arguments about need, cost and landscape. This is the descriptive basis for test 3.1, which checks whether the split survives once comment length is held constant.</p>
+<div class="place"><p><b>Recommended place.</b> Findings, as a table or figure, alongside 3.1. The equity section can use the host column to show who carries the physical burden.</p><p><b>Generalizable?</b> Structural. The split between private and public harms follows from the shape of any linear project, so it should recur on other lines.</p></div>
+
+<h3 id="e24"><span class="n">2.4</span>The 2021 surge: process replaces substance</h3>
+<div class="qa"><p><b>Question.</b> How did the 2021–2022 reopening comments differ from those of 2018–2019?</p><p><b>Headline.</b> The process family rises from 19% of filings to 81%. The procedural justice frame rises from 13% to 72%, while the distributive frame falls from 69% to 25%. Requests to deny the line fall from 76% to 33%.</p></div>
+<h4>Method</h4>
+<p>Shares by period, with each form letter counted once. Each code belongs to one of seven families, and a filing counts toward a family if it carries any code in it.</p>
+<div class="kc"><h4>Key concept 2.2 · Justice frames</h4>
+<p>This follows the energy-justice literature's three tenets. <i>Distributive</i>: who bears the costs and harms, and who gets the benefits. <i>Procedural</i>: whether the decision was made fairly, openly and by neutral deciders. <i>Recognition</i>: whether particular groups, places or identities are acknowledged at all. Each filing gets its dominant frame.</p></div>
+<figure><p class="cap"><b>Figure 2.5</b> Issue families, 2018–2019 against 2021–2022 (share of filings)</p><div id="fig25"></div></figure>
+<figure><p class="cap"><b>Figure 2.6</b> Justice frame and request to deny, by period</p><div id="fig26"></div></figure>
+<h4>Why it matters</h4>
+<p>The 2021 reopening followed the disclosure of a PSC commissioner's private contacts with the utilities, and it changed the argument. Test 3.2 shows that the same people made this shift, and 3.4 shows that the 2021 notice asked about the process. In the paper, this is the legitimacy part of the story. A siting decision seen as tainted reopened a case that was already decided, and it cost time even after approval.</p>
+<div class="place"><p><b>Recommended place.</b> Findings, in a short subsection on legitimacy. It supports a reform on impartiality or ex parte communication rules.</p><p><b>Generalizable?</b> The event is specific to this case. The lesson is general: a procedural flaw reopens a contested siting case.</p></div>
+
+<h3 id="e25"><span class="n">2.5</span>Two kinds of mobilization</h3>
+<div class="qa"><p><b>Question.</b> When did comments arrive within each window?</p><p><b>Headline.</b> In the final-EIS and hearing window, 77% of web comments arrived in the last three days. In July 2021, only 6% did. The 2021 comments came in a burst around July 9–12.</p></div>
+<h4>Method</h4>
+<p>For each comment window, the share of web comments received within <i>k</i> days of the closing date, for <i>k</i> from 0 to 30. All web comments are included, form letters too, because this entry is about when people acted.</p>
+<figure><p class="cap"><b>Figure 2.7</b> Share of web comments received within <i>k</i> days of each window's close</p><div id="fig27"></div>
+<p class="note">Web comments per window: 363, 98, 355 and 157. The April–June 2019 window is measured against its June 28 close. Its July 7 extension is left out.</p></figure>
+<h4>Why it matters</h4>
+<p>Arrivals bunched at the deadline fit organized turnout, where groups alert members and people file at the last moment. A mid-window burst fits a reaction to news. This explains the share of form letters (1.2) and helps the paper describe the opposition as organized, not spontaneous.</p>
+<div class="place"><p><b>Recommended place.</b> The case narrative or the data section, in one paragraph. It is context, not a main result.</p><p><b>Generalizable?</b> The mechanism is general: organized opposition turns out at deadlines. The timing itself depends on this docket's calendar.</p></div>
+
+<h3 id="e26"><span class="n">2.6</span>A small group wrote much of the record</h3>
+<div class="qa"><p><b>Question.</b> How concentrated is the record?</p><p><b>Headline.</b> The 1,111 web comments come from about 857 distinct names. 157 people filed more than once and wrote 411 web comments (37%). Mount Horeb and Madison supply 30% of web comments.</p></div>
+<h4>Method</h4>
+<p>Names were normalized to first and last word, and web comments were counted per name. Because matching ignores town, two different people with the same name merge and one person spelling a name two ways splits. The counts are approximate.</p>
+<figure><p class="cap"><b>Figure 2.8</b> How many web comments each name filed</p><div id="fig28"></div></figure>
+<figure><p class="cap"><b>Figure 2.9</b> Filings by commenter's town, top ten (form letters counted once)</p><div id="fig29"></div></figure>
+<h4>Why it matters</h4>
+<p>Counting filings overstates how many people hold a view, and the unit of analysis decision (one filing) needs this caveat. Repeat filers write longer and more specific comments, so they shape what the record says. The check planned in the methods (unique people) is this entry. It also justifies the panel design in 3.2.</p>
+<div class="place"><p><b>Recommended place.</b> Methods, as a robustness note; Limitations.</p><p><b>Generalizable?</b> Structural. Concentrated participation is a familiar feature of notice-and-comment records.</p></div>
+
+<h3 id="e27"><span class="n">2.7</span>Supporters live far from the route and argue climate</h3>
+<div class="qa"><p><b>Question.</b> Who supports the line?</p><p><b>Headline.</b> 20 filings are coded Support: 15 from 2018–2019 and 5 from 2021. 16 of them state no tie to the land. Their primary issues are climate and renewables (5), reliability (2) and generation source (2). Several 2021 "Support" filings actually back rescinding the permit, so they are opposition.</p></div>
+<h4>Method</h4>
+<p>Counts of the stance code, with the supporters' tie to the land, primary issue and town read from the filings.</p>
+<figure><p class="cap"><b>Figure 2.10</b> Stance across the 1,060 filings with issue codes</p><div id="fig210"></div></figure>
+<h4>Why it matters</h4>
+<p>The people the line was meant to benefit, electricity customers across the region and generators waiting to connect, barely appear. Test 3.5 measures this. It also exposes a coding problem: stance needs a rule for 2021, where supporting rescission means opposing the line.</p>
+<div class="place"><p><b>Recommended place.</b> Findings, folded into 3.5, plus a footnote in Methods about the stance rule.</p><p><b>Generalizable?</b> Structural. Benefits that are diffuse produce few comments.</p></div>
+</section>
+
+<section id="ch3">
+<h2><span class="n">3</span>Statistical tests</h2>
+<p>Each test takes a pattern from chapter 2 and asks whether it survives a fairer comparison.</p>
+
+<h3 id="e31"><span class="n">3.1</span>Does proximity still matter once length is held constant?</h3>
+<div class="qa"><p><b>Question.</b> Route landowners write longer comments, and longer comments touch more codes. Are the differences in 2.3 real, or a by-product of length?</p><p><b>Headline.</b> The host pattern survives. Holding length and other factors fixed, filers on the route are 2–3 times as likely to raise property, health or farms and nearly 5 times as likely to ask for a reroute. They are about half as likely to question need or cost, and about a third as likely to raise alternatives.</p></div>
+<h4>Method</h4>
+<p>A separate logistic regression for each outcome, on the 926 filings from 2018–2019. Standard errors are clustered by person (764 people) because some people filed more than once.</p>
+<div class="eq"><span>Pr(y<sub>i</sub> = 1) = Λ( β<sub>0</sub> + Σ<sub>g</sub> β<sub>g</sub>·Tie<sub>gi</sub> + γ<sub>1</sub> ln Words<sub>i</sub> + γ<sub>2</sub> Repeat<sub>i</sub> + γ<sub>3</sub> Form<sub>i</sub> + γ<sub>4</sub> PDF<sub>i</sub> )</span><span>(3.1)</span></div>
+<p>Here Λ is the logistic function. The tie indicators compare each group with regional residents. <i>Repeat</i> marks people who filed more than once, <i>Form</i> marks form-letter originals, and <i>PDF</i> marks filings that were uploaded documents rather than web forms.</p>
+<div class="kc"><h4>Key concept 3.1 · Odds ratio</h4>
+<p>exp(β<sub>g</sub>) is the odds ratio. A value of 2.13 for property values means that, at the same comment length and on the other controls, a route landowner's odds of raising property values are 2.13 times a regional resident's. A value of 1 means no difference, and below 1 means less likely. The bar on each estimate is its 95% confidence interval. Where the bar crosses 1, the difference is not statistically distinguishable from zero at the 5% level.</p></div>
+<figure><p class="cap"><b>Figure 3.1</b> Odds ratios, on or next to route against region (log scale). Hollow circle: no controls. Filled square and bar: with controls, 95% CI</p><div id="fig31"></div></figure>
+<h4>Reading the result</h4>
+<p>Controlling for length barely moves the harm coefficients: property 2.22 to 2.13, health 3.50 to 2.97, farms 3.49 to 3.23. It sharpens the negative ones: cost 0.77 to 0.54, alternatives 0.49 to 0.38. High specificity falls from 2.44 to 2.01 and loses significance (p = 0.07). Hosts' comments are more specific mostly because they are longer: median 281 words against 245 for regional residents.</p>
+<div class="place"><p><b>Recommended place.</b> The core quantitative result in Findings, as a coefficient plot or compact table. The full table goes in an appendix.</p><p><b>Generalizable?</b> Structural. A line puts physical burdens on a narrow strip and leaves the policy arguments to everyone else.</p></div>
+
+<h3 id="e32"><span class="n">3.2</span>Did the same people change their arguments between 2019 and 2021?</h3>
+<div class="qa"><p><b>Question.</b> Was the 2021 shift (2.4) a new public, or the same people with a new argument?</p><p><b>Headline.</b> The same people. Among 47 individuals who filed in both periods, process complaints rose from 45% to 87% and place-based harms fell from 87% to 28%. Still, 53% of them raised need or a place-based harm in 2021.</p></div>
+<h4>Method</h4>
+<p>A paired design: each person is compared with themselves. Individuals were matched by name across periods, and form-letter copies were set aside. A measure counts for a person in a period if any of their filings in that period has it. McNemar's test uses only the people who changed:</p>
+<div class="eq"><span>χ² = (b − c)² / (b + c)</span><span>(3.2)</span></div>
+<p>Here <i>b</i> is the number who gained a code and <i>c</i> the number who dropped it. With small counts, the exact binomial form is used. People with no change do not affect the test, which removes stable differences between people.</p>
+<figure><p class="cap"><b>Figure 3.2</b> The same 47 people, 2018–2019 against 2021; annotations show people who gained and dropped each measure, with exact p-values</p><div id="fig32"></div></figure>
+<p>The 51 people who returned in 2021 and the 72 first-time individual filers look alike (process issues 88% against 75%), so the change is not just a matter of who showed up.</p>
+<h4>Why it matters, and the limit</h4>
+<p>The 2021 notice asked specifically whether to rescind the certificate and reopen the record. Part of the shift is people answering the question they were asked. The safe claim is that the same people adapted their arguments to the forum, not that their grievances changed. That claim fits a strategic reading of participation, which 3.4 supports.</p>
+<div class="place"><p><b>Recommended place.</b> Findings, legitimacy subsection, right after 2.4.</p><p><b>Generalizable?</b> The mechanism is general: opponents use whatever argument the current forum accepts. The 2021 trigger is specific to this case.</p></div>
+
+<h3 id="e33"><span class="n">3.3</span>Which arguments travel together?</h3>
+<div class="qa"><p><b>Question.</b> Do the issue codes form distinct bundles, and who holds each one?</p><p><b>Headline.</b> The data fit four bundles best: full case (38%), energy-transition critique (31%), harm to my place (23%) and process and legitimacy (8%). Most hosts and regional residents write the full case. People who state no tie hold the energy critique. Only the place bundle asks for something a route decision can give.</p></div>
+<h4>Method</h4>
+<p>A latent class model on 30 yes/no issue codes (those in at least 3% of filings), for 1,060 filings from both periods with at least one code. The model assumes each filing belongs to one unobserved class, and that within a class the codes occur independently:</p>
+<div class="eq"><span>Pr(<b>x</b><sub>i</sub>) = Σ<sub>k=1..K</sub> π<sub>k</sub> Π<sub>j</sub> θ<sub>kj</sub><sup>x<sub>ij</sub></sup> (1 − θ<sub>kj</sub>)<sup>1 − x<sub>ij</sub></sup></span><span>(3.3)</span></div>
+<p>π<sub>k</sub> is the class's share and θ<sub>kj</sub> the chance that a filing in class <i>k</i> raises code <i>j</i>. Models with one to seven classes were fitted by expectation-maximization, with 25 random starts each, and compared by BIC:</p>
+<div class="eq"><span>BIC = −2 ln L̂ + p ln N</span><span>(3.4)</span></div>
+<p>A lower BIC means a better balance of fit and simplicity.</p>
+<figure><p class="cap"><b>Figure 3.3</b> BIC by number of classes</p><div id="fig33"></div>
+<p class="note">Classification is moderately clean. The average probability of a filing's assigned class is 0.88, 0.80, 0.80 and 0.95 for the four bundles.</p></figure>
+<figure><p class="cap"><b>Figure 3.4</b> Class profiles: chance that a filing in each bundle raises each code (darker = higher)</p><div class="scroll" id="fig34"></div></figure>
+<figure><p class="cap"><b>Figure 3.5</b> Who holds each bundle (share of each group's filings)</p><div id="fig35"></div></figure>
+<figure><p class="cap"><b>Figure 3.6</b> What each bundle asks for</p><div id="fig36"></div></figure>
+<h4>Why it matters</h4>
+<p>This is the bridge from diagnosis to reforms. Each bundle answers to a different lever:</p>
+<ul>
+<li><b>Harm to my place:</b> routing flexibility and host compensation.</li>
+<li><b>Energy-transition critique:</b> deciding need earlier, in a forum the public can actually reach, which here means regional planning.</li>
+<li><b>Process and legitimacy:</b> impartiality rules.</li>
+<li><b>Full case:</b> the largest group would need all three, or a process that splits the need question from the route question so each argument reaches the forum that can answer it.</li>
+</ul>
+<p><b>Caution.</b> The full-case bundle is partly a length effect, since longer comments touch more codes. The classes are statistical summaries, not types of people.</p>
+<div class="place"><p><b>Recommended place.</b> The start of the reforms chapter, as the reason for choosing three reforms. Figure 3.5 is the strongest single graphic for the paper.</p><p><b>Generalizable?</b> The bundles themselves should recur on other lines. Their sizes are local; the large landscape weight reflects the Driftless setting.</p></div>
+
+<h3 id="e34"><span class="n">3.4</span>Do comments respond to what the process puts in front of them?</h3>
+<div class="qa"><p><b>Question.</b> Do issue shares rise after key events: the draft environmental review, the hearings, the 2021 disclosure?</p><p><b>Headline.</b> Yes, where it can be tested. In the draft-EIS window, 28% of filings question the review's adequacy, against 5% in the other 2018–2019 windows. Underlying environmental harms do not rise. In 2021, 55% raise impartiality.</p></div>
+<h4>Method</h4>
+<p>A day-by-day spike test was planned but is not possible. Comments arrive only inside comment windows, and the draft review was released the day its window opened. The test compares windows instead, with Fisher's exact test for the draft-EIS window against the two other 2018–2019 windows combined.</p>
+<figure><p class="cap"><b>Figure 3.7</b> Selected codes by comment window (share of filings, form letters once)</p><div id="fig37"></div>
+<p class="note">Filings per window: 358, 83, 477, 124. 79 of the 83 draft-EIS filings are originals, so the jump is not a form-letter effect. Test results: adequacy 28% against 5%, p &lt; 0.001; request 37% against 8%, p &lt; 0.001; wildlife 22% against 20%, p = 0.67.</p></figure>
+<h4>What could not be tested</h4>
+<p>The hearings: commenters place them around June 21–26, 2019, and only 22 filings in that window came before them, too few to compare. The 2021 disclosure: the window opened after the contacts were public, so the disclosure and the PSC's notice cannot be separated. Hearing dates should be confirmed from the docket.</p>
+<h4>Why it matters</h4>
+<p>Commenters critique the document put in front of them, not newly found harms. With 3.2, this is the strongest evidence that the forum shapes the record. Whatever question a process asks is the one it hears about. A reform that moves the need question earlier, and asks it directly, should change what the public contributes, not just when.</p>
+<div class="place"><p><b>Recommended place.</b> Reforms chapter, process-design argument; one line in Findings.</p><p><b>Generalizable?</b> Structural. Comment windows tied to documents exist in every NEPA and state siting process.</p></div>
+
+<h3 id="e35"><span class="n">3.5</span>Who answers the cost question?</h3>
+<div class="qa"><p><b>Question.</b> Do the people who comment on cost match the people who pay and benefit?</p><p><b>Headline.</b> No. Wisconsin's projected share of the line's 40-year regional cost was $67 million of $628 million, about 11%. Wisconsin residents wrote at least 89% of 2018–2019 filings. Only 1.2% of filings mention Wisconsin's share and 0.8% MISO cost sharing. When filers name who gains, 75% name the utilities or investors.</p></div>
+<h4>Method</h4>
+<p>Commenters' locations come from the ZIP codes in the docket, grouped as southwest and south-central Wisconsin (ZIP 535 and 538, the route region), Madison (537), the rest of Wisconsin, out of state, and unknown. Cost codes are compared across these groups. The cost and benefit figures come from the PSC's 2019 decision and staff testimony, as summarized in the project backgrounder. A text search finds explicit mentions of cost allocation.</p>
+<figure><p class="cap"><b>Figure 3.8</b> Who pays against who speaks</p><div id="fig38"></div>
+<p class="note">Cost: Wisconsin's projected share of the $628 million present-value regional cost, allocated by demand across MISO North and Central. Filings: 926 from 2018–2019, form letters once.</p></figure>
+<figure><p class="cap"><b>Figure 3.9</b> Cost codes by commenter location, 2018–2019</p><div id="fig39"></div></figure>
+<figure><p class="cap"><b>Figure 3.10</b> Who filers name as winners (371 filings that name one)</p><div id="fig310"></div></figure>
+<h4>Why it matters</h4>
+<p>This puts a number on the "absent beneficiaries" point. Costs and benefits were spread across the region, while the burdens fell on a narrow strip. The record hears the people who host the line and people who pay a small share of it. Those who gain most, customers across MISO and the Iowa wind projects whose connection depended on the line, are nearly silent. Two clean-energy or business filings and one from an applicant or grid operator appear in the comment pool. Commenters describe the gains as utility profit, not as lower regional energy costs. Projected net benefits to Wisconsin ranged from about −$27 million to $350 million depending on the model, which gave that reading room.</p>
+<p><b>Cautions.</b> Iowa ran its own proceeding, so few Iowa comments here are expected. Long filings, where organizations and the parties sit, are not coded. Location is known for 93% of filings.</p>
+<div class="place"><p><b>Recommended place.</b> Equity section, as its central figure (3.8). It supports reforms that give diffuse beneficiaries a voice (for example a consumer advocate's role) or make regional benefits visible locally.</p><p><b>Generalizable?</b> Structural. Any line whose cost is shared regionally under RTO rules separates who pays, who benefits and who comments.</p></div>
+</section>
+
+<section id="ch4">
+<h2><span class="n">4</span>Validation: the model against hand coding</h2>
+<h3 id="e41"><span class="n">4.1</span>How far can the model codes be trusted?</h3>
+<div class="qa"><p><b>Question.</b> Do the model's codes agree with careful human coding well enough to use?</p><p><b>Headline.</b> Not yet known. The hand-coding workbooks are still blank. The scoring script, <code>scripts/score_hand_vs_model.py</code>, is written and gave the expected scores on dummy workbooks.</p></div>
+<h4>Method</h4>
+<p>You and your coauthor each code the same 20 filings. The script scores agreement between the two of you on every field, then between the model and your reconciled codes, on the issue codes and stance. Agreement is measured with Krippendorff's alpha for nominal data:</p>
+<div class="eq"><span>α = 1 − D<sub>o</sub> / D<sub>e</sub></span><span>(4.1)</span></div>
+<p>D<sub>o</sub> is the observed disagreement, and D<sub>e</sub> the disagreement expected if codes were assigned at random in their observed proportions. α = 1 is perfect agreement and α = 0 is chance. The decision rule already agreed is: accept at α ≥ 0.80, tentative at 0.67–0.80, and merge or drop any code with α below 0.67 or prevalence below 2%.</p>
+<figure><p class="cap"><b>Figure 4.1</b> Prevalence of all 46 issue codes; the line marks the 2% rule</p><div id="fig41"></div>
+<p class="note">22 of the 46 codes fall below 2% and are candidates to merge, before reliability is even measured. Many are the compensation, route and procedural codes the reforms depend on, so the merge has to keep those families visible.</p></figure>
+<h4>Known limits before scoring</h4>
+<ul>
+<li>The model coded 18 of the 20 sampled filings. H07 and H18 are among the long filings.</li>
+<li>All 18 are coded Oppose, so alpha for stance is undefined. Stance has to be judged by reading.</li>
+<li>Only issues and stance are comparable to the model for now. The model's other fields use draft answer lists that differ from the template.</li>
+</ul>
+<div class="place"><p><b>Recommended place.</b> Methods, with the reliability table in an appendix. Every number in chapters 2–3 should be re-run once the model has been scored against hand coding.</p></div>
+</section>
+
+<section id="ch5">
+<h2><span class="n">5</span>Why the line was hard to build, and what generalizes</h2>
+<p>Read together, the entries point to three mismatches between what commenters raised and what the state forum could decide, and to one legitimacy shock on top of them.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>Mismatch</th><th>Evidence</th><th>Why it slows siting</th><th>Generality</th><th>Reform it suggests</th></tr></thead>
+<tbody>
+<tr><td><b>Question:</b> need is argued at the state, decided in regional planning</td><td>2.1, 3.1, 3.3, 3.4</td><td>The most common objection cannot be resolved where it is raised, so it carries into appeals and reopenings</td><td><span class="tag g1">Structural</span></td><td>Public input on need earlier, in regional planning</td></tr>
+<tr><td><b>Scale:</b> costs and benefits regional, voice local</td><td>2.7, 3.5</td><td>Beneficiaries are absent, so the record weighs concentrated harm against an abstract gain</td><td><span class="tag g1">Structural</span></td><td>Make regional benefits visible; represent diffuse beneficiaries</td></tr>
+<tr><td><b>Remedy:</b> hosts describe harms that compensation could address, but ask for denial</td><td>2.2, 2.3, 3.1, 3.3</td><td>Nothing on offer matches what hosts ask for, so opposition stays total</td><td><span class="tag g2">Mechanism general</span></td><td>Host-community agreements designed with hosts</td></tr>
+<tr><td><b>Legitimacy shock:</b> commissioner contacts in 2021</td><td>2.4, 3.2, 3.4</td><td>Reopened a decided case; the same opponents moved to process arguments</td><td><span class="tag g3">Case-specific event</span></td><td>Impartiality and ex parte rules</td></tr>
+</tbody></table></div>
+<h3>What is particular to Wisconsin</h3>
+<p>Three things: how strong the landscape argument is (the Driftless Area), how much the commenters concentrate in Mount Horeb and Madison, and the 2021 scandal. The first two set how big the bundles are, not which bundles exist. The scandal is a one-off event, but it shows a general weakness: a decision seen as made by a biased decider can be reopened.</p>
+<h3>How to test generality</h3>
+<p>The strongest next step for the paper is a light replication. Apply the same codebook, or just the family level, to a sample of comments from one other state proceeding on a regionally planned, cost-shared line. If the need-versus-harm split by proximity (3.1) and the absence of beneficiaries (3.5) recur, the structural label is earned. If not, the paper should frame these results as one case.</p>
+<h3>Next steps</h3>
+<ul>
+<li>Hand-code the 20 filings and run the scoring script.</li>
+<li>Hand-code the 84 long filings, where organizational voices sit.</li>
+<li>Set the 2021 stance rule.</li>
+<li>Confirm hearing and notice dates from the docket.</li>
+<li>Re-run 3.1, 3.3 and 3.5 on reviewed codes before any of them goes in the paper.</li>
+</ul>
+</section>
+</main>
+<div id="tip"></div>
+<script>
+const P={"f1": [["Need questioned", 0.576, 0.329], ["Landscape, Driftless", 0.457, 0.163], ["Non-wires alternatives", 0.334, 0.05], ["Property values", 0.249, 0.04], ["Ratepayer bills", 0.243, 0.027], ["Tourism, local economy", 0.211, 0.036], ["Utility profit", 0.201, 0.017], ["Wildlife and habitat", 0.185, 0.036], ["Health and safety", 0.14, 0.04], ["Cost allocation", 0.105, 0.008], ["Farms", 0.101, 0.021], ["Climate, renewables", 0.097, 0.017]], "kw": [["Landscape", 0.624, 0.457], ["Need questioned", 0.414, 0.576]], "tmpl": [["T01", 30], ["T02", 20], ["T03", 15], ["T04", 9], ["T05", 8], ["T06", 7], ["T07", 6], ["T08", 6], ["T09", 5], ["T10", 4], ["T18", 3], ["T23", 3], ["T22", 3], ["T21", 3], ["T20", 3], ["T19", 3], ["T13", 3], ["T17", 3], ["T16", 3], ["T15", 3], ["T14", 3], ["T12", 3], ["T11", 3], ["T24", 3]], "hostn": [139, 96, 299, 33, 359], "hosts": ["On or next to route", "Near route", "Region", "Visitor", "No tie stated"], "f2": [["Deny the line", [0.748, 0.76, 0.816, 0.818, 0.719]], ["Reroute or use another corridor", [0.259, 0.115, 0.06, 0.121, 0.033]], ["Bury the line", [0.065, 0.021, 0.013, 0.091, 0.006]], ["Compensation or mitigation", [0.043, 0.031, 0.02, 0.0, 0.017]], ["Improve the environmental review", [0.158, 0.125, 0.104, 0.061, 0.095]]], "f3": [["Need questioned", [0.597, 0.708, 0.696, 0.455, 0.565]], ["Landscape, Driftless", [0.554, 0.583, 0.632, 0.848, 0.318]], ["Non-wires alternatives", [0.295, 0.354, 0.458, 0.242, 0.292]], ["Property values", [0.46, 0.615, 0.278, 0.061, 0.15]], ["Health and safety", [0.324, 0.344, 0.12, 0.03, 0.078]], ["Farms", [0.288, 0.115, 0.104, 0.061, 0.05]], ["Tourism, local economy", [0.281, 0.323, 0.365, 0.485, 0.078]], ["Eminent domain", [0.137, 0.052, 0.03, 0.03, 0.028]], ["Ratepayer bills", [0.252, 0.26, 0.308, 0.091, 0.253]]], "f4fam": [["Need and planning", 0.769, 0.455], ["Cost", 0.443, 0.187], ["Place-based harms", 0.759, 0.284], ["Route and design", 0.108, 0.045], ["Process and administration", 0.188, 0.813], ["Compensation and mitigation", 0.029, 0.007]], "f4just": [["Distributive", 0.694, 0.246], ["Procedural", 0.126, 0.724], ["Recognition", 0.077, 0.0], ["Asks to deny the line", 0.762, 0.328]], "f5": [["Oct 2018 – Jan 2019", 363, [0.278, 0.444, 0.521, 0.543, 0.565, 0.584, 0.587, 0.628, 0.636, 0.658, 0.661, 0.669, 0.669, 0.675, 0.708, 0.722, 0.736, 0.744, 0.749, 0.758, 0.766, 0.777, 0.796, 0.813, 0.821, 0.829, 0.832, 0.835, 0.835, 0.848, 0.851]], ["Draft EIS, Feb–Apr 2019", 98, [0.245, 0.378, 0.459, 0.551, 0.643, 0.776, 0.786, 0.786, 0.796, 0.816, 0.867, 0.867, 0.878, 0.908, 0.929, 0.929, 0.929, 0.929, 0.929, 0.929, 0.949, 0.949, 0.949, 0.949, 0.949, 0.969, 0.969, 0.969, 0.969, 0.98, 0.98]], ["Final EIS and hearings, Apr–Jun 2019", 355, [0.313, 0.608, 0.772, 0.842, 0.924, 0.941, 0.941, 0.941, 0.949, 0.963, 0.966, 0.966, 0.969, 0.969, 0.969, 0.975, 0.98, 0.98, 0.98, 0.98, 0.983, 0.983, 0.986, 0.986, 0.986, 0.989, 0.989, 0.989, 0.989, 0.992, 0.992]], ["Reopening, Jul 2021", 157, [0.038, 0.051, 0.057, 0.064, 0.064, 0.064, 0.083, 0.739, 0.854, 0.93, 0.987, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]]], "f6": {"web": 1111, "names": 857, "repeaters": 157, "repeatfilings": 411, "dist": {"1": 700, "2": 108, "3": 26, "4": 14, "5": 5, "6": 1, "9": 2, "12": 1}}, "towns": [["Mount Horeb", 188], ["Madison", 107], ["Dodgeville", 98], ["Spring Green", 64], ["Platteville", 55], ["Mineral Point", 41], ["Black Earth", 41], ["Barneveld", 31], ["Blue Mounds", 30], ["Cross Plains", 25]], "regA": [["Property values", 2.22, 2.13, 1.38, 3.28, 0.0006], ["Health and safety", 3.5, 2.97, 1.78, 4.98, 0.0], ["Farms", 3.49, 3.23, 1.85, 5.62, 0.0], ["Landscape", 0.72, 0.67, 0.44, 1.03, 0.0708], ["Need questioned", 0.65, 0.58, 0.38, 0.9, 0.0155], ["Non-wires alternatives", 0.49, 0.38, 0.24, 0.62, 0.0001], ["Cost family", 0.77, 0.54, 0.34, 0.86, 0.01], ["Process family", 2.02, 1.74, 0.98, 3.07, 0.0588], ["Asks reroute or bury", 4.91, 4.69, 2.47, 8.92, 0.0], ["High specificity", 2.44, 2.01, 0.95, 4.24, 0.0683]], "panel": [["Process issue raised", "45%", "87%", 22, 2, 3.59e-05], ["Need/planning issue", "83%", "47%", 6, 23, 0.00232], ["Place-based harm", "87%", "28%", 0, 28, 7.45e-09], ["Cost issue", "57%", "21%", 6, 23, 0.00232], ["Procedural justice frame", "34%", "83%", 24, 1, 1.55e-06], ["Distributive justice frame", "81%", "17%", 3, 33, 2.27e-07], ["Asks to deny the line", "87%", "34%", 3, 28, 4.65e-06]], "bic": [19462, 18909, 18800, 18711, 18756, 18840, 18938], "cls": ["Full case", "Energy-transition critique", "Harm to my place", "Process and legitimacy"], "lca_p": [["Need questioned", [0.82, 0.63, 0.26, 0.12], 0.58], ["Landscape, Driftless", [0.68, 0.24, 0.51, 0.03], 0.46], ["Non-wires alternatives", [0.46, 0.41, 0.08, 0.19], 0.33], ["Property values", [0.43, 0.06, 0.27, 0.0], 0.25], ["Tourism, local economy", [0.41, 0.0, 0.21, 0.0], 0.21], ["Ratepayer bills", [0.38, 0.3, 0.01, 0.03], 0.24], ["Utility profit", [0.35, 0.19, 0.02, 0.04], 0.2], ["Wildlife and habitat", [0.34, 0.04, 0.16, 0.02], 0.19], ["Health and safety", [0.18, 0.03, 0.25, 0.0], 0.14], ["Farms", [0.15, 0.01, 0.17, 0.0], 0.1], ["Climate, renewables", [0.07, 0.23, 0.01, 0.02], 0.1], ["Timing, technology", [0.08, 0.17, 0.0, 0.01], 0.08], ["Other corridors", [0.04, 0.0, 0.16, 0.0], 0.06], ["Heritage, identity", [0.05, 0.0, 0.12, 0.0], 0.05], ["Impartiality", [0.0, 0.05, 0.0, 0.71], 0.08], ["Reopening procedure", [0.0, 0.01, 0.0, 0.69], 0.06], ["Trust", [0.0, 0.02, 0.02, 0.25], 0.03]], "lca_who": [["On or next to route", 139, [0.525, 0.094, 0.381, 0.0]], ["Near route", 96, [0.604, 0.125, 0.271, 0.0]], ["Region", 299, [0.548, 0.237, 0.214, 0.0]], ["Visitor", 33, [0.455, 0.121, 0.424, 0.0]], ["No tie stated", 359, [0.226, 0.552, 0.212, 0.011]], ["All 2021–2022 filings", 134, [0.06, 0.216, 0.104, 0.619]]], "lca_size": [399, 327, 247, 87], "lca_words": [270.0, 108.0, 115.0, 164.0], "lca_post": [0.88, 0.8, 0.8, 0.95], "lca_req": [["Deny the line", [0.89, 0.749, 0.543, 0.184]], ["Reroute or use another corridor", [0.065, 0.015, 0.219, 0.011]], ["Change the process or hearing", [0.013, 0.024, 0.004, 0.667]], ["No specific request", [0.045, 0.116, 0.206, 0.103]]], "ev": [["W1 Oct–Jan 2019", 358, [0.064, 0.142, 0.243, 0.008, 0.022]], ["W2 Draft EIS", 83, [0.277, 0.373, 0.217, 0.0, 0.012]], ["W3 Final EIS/hearings", 477, [0.034, 0.036, 0.168, 0.008, 0.002]], ["W4 2021 reopening", 124, [0.016, 0.024, 0.097, 0.548, 0.476]]], "cost": [["SW/S-central WI (535xx, 538xx)", 670, [0.461, 0.26, 0.127, 0.239]], ["Madison (537xx)", 93, [0.387, 0.269, 0.043, 0.183]], ["Rest of WI", 60, [0.55, 0.4, 0.15, 0.183]], ["Out of state", 42, [0.286, 0.167, 0.119, 0.143]], ["Unknown", 61, [0.328, 0.262, 0.066, 0.131]]], "prev": [57.63, 45.67, 33.43, 24.86, 24.29, 21.09, 20.06, 18.55, 14.03, 10.45, 10.08, 9.7, 8.1, 7.53, 6.31, 6.31, 5.65, 5.56, 5.37, 5.08, 5.08, 4.9, 4.8, 4.52, 3.95, 3.11, 3.11, 2.64, 2.45, 2.35, 2.17, 2.07, 1.6, 1.51, 1.13, 1.04, 0.94, 0.94, 0.85, 0.85, 0.75, 0.75, 0.75, 0.66, 0.38, 0.38]};
+{
+const $=s=>document.querySelector(s);
+const pc=v=>Math.round(v*100)+'%';
+const C=['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)'];
+const TX=['#fff','#1a1a1a','#1a1a1a','#1a1a1a','#1a1a1a'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const legend=ns=>'<div class="lg">'+ns.map((n,i)=>`<span><i style="background:${C[i]}"></i>${n}</span>`).join('')+'</div>';
+function hbars(id,rows,names,max=1,fmt=pc,cols){
+  $(id).innerHTML=(names.length>1?legend(names):'')+rows.map(([l,vs])=>`<div class="br"><div class="bl">${l}</div><div>${vs.map((v,i)=>`<div class="bw"><div class="b" style="width:${v/max*82}%;background:${(cols||C)[i]}" data-t="${esc(l)}${names[i]?' · '+names[i]:''}: ${fmt(v)}"></div><span>${fmt(v)}</span></div>`).join('')}</div></div>`).join('');
+}
+function stack(id,rows,names,lab=r=>''){
+  $(id).innerHTML=legend(names)+rows.map(r=>{const [l,n,vs]=r;return `<div class="br"><div class="bl">${l}${n!=null?` <small>(${n})</small>`:''}</div><div class="st">${vs.map((v,i)=>v>0?`<div style="flex:0 0 calc(${v*100}% - 2px);background:${C[i]};color:${TX[i]}" data-t="${esc(l)} · ${names[i]}: ${pc(v)}">${v>=.1?pc(v):''}</div>`:'').join('')}</div></div>`}).join('');
+}
+function heat(id,rows,cols,max){
+  $(id).innerHTML=`<table class="heat"><thead><tr><th></th>${cols.map(c=>`<th class="num">${c}</th>`).join('')}</tr></thead><tbody>${rows.map(([l,vs])=>`<tr><td>${l}</td>${vs.map((v,i)=>{const a=Math.min(v/max,1);return `<td class="num" style="background:color-mix(in srgb,var(--s1) ${a*100}%,var(--bg));color:${a>.55?'#fff':'var(--ink)'}" data-t="${esc(l)} · ${cols[i]}: ${pc(v)}">${pc(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table>`;
+}
+const NS='http://www.w3.org/2000/svg';
+function svgc(id,h,draw){const host=$(id);const s=document.createElementNS(NS,'svg');host.appendChild(s);let w0=0;const ro=new ResizeObserver(()=>{const w=host.clientWidth;if(!w||w===w0)return;w0=w;s.setAttribute('viewBox',`0 0 ${w} ${h(w)}`);s.setAttribute('height',h(w));s.innerHTML=draw(w);});ro.observe(host);}
+const t=(x,y,s,a='start',cl='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${cl}">${s}</text>`;
+
+/* 1.1 pipeline */
+stack('#fig11',[['All filings',1308,[1179/1308,84/1308,45/1308]]],['Model-coded (1,179)','Long, for hand coding (84)','No reliable text (45)']);
+$('#fig11').insertAdjacentHTML('beforeend','<div style="height:10px"></div>');
+const f11b=document.createElement('div');$('#fig11').appendChild(f11b);f11b.id='fig11b';
+stack('#fig11b',[['Model-coded',1179,[1062/1179,117/1179]]],['Counted (1,062)','Extra form-letter copies (117)']);
+/* 1.2 */
+hbars('#fig12',P.tmpl.slice(0,10).map(([g,n])=>[g+(g==='T05'?' (shared quotation)':''),[n]]),['Copies'],30,v=>v);
+$('#fig12').insertAdjacentHTML('beforeend','<p class="note">The other 14 groups have 3 copies each.</p>');
+/* 2.1 */
+hbars('#fig21',P.f1.map(r=>[r[0],[r[1],r[2]]]),['Mentioned','Primary'],.6);
+hbars('#fig22',P.kw.map(r=>[r[0],[r[1],r[2]]]),['Keyword flag','Model code'],.7,pc,[C[3],C[0]]);
+/* 2.3 requests */
+hbars('#fig23',P.f2.map(([a,v])=>[a,[v[0],v[2],v[4]]]),['On or next to route','Region','No tie stated']);
+/* 2.4 heat */
+heat('#fig24',P.f3,P.hosts,.85);
+/* dumbbell */
+function dumb(id,rows,names,ann){
+  svgc(id,w=>34+rows.length*38,w=>{const L=Math.min(170,w*.38),R=ann?Math.min(120,w*.22):20,X=v=>L+v*(w-L-R);let s='';
+    for(const g of [0,.25,.5,.75,1]){s+=`<line class="ax" x1="${X(g)}" x2="${X(g)}" y1="20" y2="${24+rows.length*38}"/>`+t(X(g),12,pc(g),'middle','mu')}
+    rows.forEach((r,i)=>{const y=40+i*38,a=r[1],b=r[2];s+=t(0,y+4,r[0]);s+=`<line x1="${X(a)}" x2="${X(b)}" y1="${y}" y2="${y}" stroke="var(--hair)" stroke-width="3"/>`;
+      s+=`<circle cx="${X(a)}" cy="${y}" r="6" fill="${C[0]}" stroke="var(--bg)" stroke-width="2" data-t="${esc(r[0])} · ${names[0]}: ${pc(a)}"/><circle cx="${X(b)}" cy="${y}" r="6" fill="${C[1]}" stroke="var(--bg)" stroke-width="2" data-t="${esc(r[0])} · ${names[1]}: ${pc(b)}"/>`;
+      if(ann)s+=t(w,y+4,ann(r),'end','mu');});
+    return s;});
+  $(id).insertAdjacentHTML('afterbegin',legend(names));
+}
+dumb('#fig25',P.f4fam,['2018–2019','2021–2022']);
+dumb('#fig26',P.f4just.map(r=>[r[0]==='Distributive'||r[0]==='Procedural'||r[0]==='Recognition'?r[0]+' frame':r[0],r[1],r[2]]),['2018–2019','2021–2022']);
+/* 2.5 cumulative */
+svgc('#fig27',w=>260,w=>{const L=40,R=10,T=10,B=36,H=260,X=k=>L+k/30*(w-L-R),Y=v=>T+(1-v)*(H-T-B);let s='';
+  for(const g of [0,.25,.5,.75,1])s+=`<line class="ax" x1="${L}" x2="${w-R}" y1="${Y(g)}" y2="${Y(g)}"/>`+t(L-6,Y(g)+4,pc(g),'end','mu');
+  for(const k of [0,3,7,14,21,30])s+=t(X(k),H-B+16,k,'middle','mu');
+  s+=t((L+w-R)/2,H-4,'Days before the window closed','middle','mu');
+  s+=`<line x1="${X(2)}" x2="${X(2)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="3 3" opacity=".5"/>`+t(X(2)+4,T+12,'last 3 days','start','mu');
+  P.f5.forEach(([n,cnt,c],i)=>{s+=`<polyline fill="none" stroke="${C[i]}" stroke-width="2" points="${c.map((v,k)=>X(k)+','+Y(v)).join(' ')}"/>`;
+    s+=`<circle cx="${X(2)}" cy="${Y(c[2])}" r="5" fill="${C[i]}" stroke="var(--bg)" stroke-width="2" data-t="${esc(n)}: ${pc(c[2])} in the last 3 days"/>`});
+  return s;});
+$('#fig27').insertAdjacentHTML('afterbegin',legend(P.f5.map(r=>r[0])));
+/* 2.6 */
+const d=P.f6.dist;const six=Object.entries(d).filter(([k])=>+k>=6).reduce((a,[,v])=>a+v,0);
+hbars('#fig28',[['1 comment',[d['1']]],['2',[d['2']]],['3',[d['3']]],['4',[d['4']]],['5',[d['5']]],['6 to 12',[six]]],['Names'],700,v=>v+' names');
+hbars('#fig29',P.towns.map(([k,v])=>[k,[v]]),['Filings'],190,v=>v);
+/* 2.7 stance */
+hbars('#fig210',[['Oppose',[972]],['Neutral or question',[48]],['Conditional',[20]],['Support',[20]]],['Filings'],1000,v=>v);
+/* 3.1 forest */
+svgc('#fig31',w=>40+P.regA.length*34,w=>{const L=Math.min(160,w*.36),R=60,lo=Math.log(.2),hi=Math.log(10),X=v=>L+(Math.log(v)-lo)/(hi-lo)*(w-L-R);let s='';
+  for(const g of [.25,.5,1,2,4,8]){s+=`<line class="ax" x1="${X(g)}" x2="${X(g)}" y1="18" y2="${24+P.regA.length*34}" ${g===1?'stroke="var(--ink)" stroke-width="1.5"':''}/>`+t(X(g),12,g,'middle','mu')}
+  P.regA.forEach((r,i)=>{const [n,raw,or,l,u,p]=r,y=40+i*34;s+=t(0,y+4,n);
+    s+=`<line x1="${X(l)}" x2="${X(u)}" y1="${y}" y2="${y}" stroke="${C[0]}" stroke-width="2"/>`;
+    s+=`<circle cx="${X(raw)}" cy="${y}" r="5" fill="none" stroke="var(--mute)" stroke-width="1.5" data-t="${esc(n)}: no controls ${raw}"/>`;
+    s+=`<rect x="${X(or)-5}" y="${y-5}" width="10" height="10" fill="${C[0]}" data-t="${esc(n)}: OR ${or} (95% CI ${l}–${u}), p = ${p<.001?'<0.001':p}"/>`;
+    s+=t(w,y+4,or+(p<.001?'***':p<.01?'**':p<.05?'*':''),'end');});
+  return s;});
+$('#fig31').insertAdjacentHTML('beforeend','<p class="note">Reference group: regional residents. N = 926 filings, 764 people. * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001. Odds ratios for the other tie groups and the controls are in the Exploratory findings tab.</p>');
+/* 3.2 panel */
+dumb('#fig32',P.panel.map(r=>[r[0],parseInt(r[1])/100,parseInt(r[2])/100,r[3],r[4],r[5]]),['2018–2019','2021'],r=>`+${r[3]} / −${r[4]}, p ${r[5]<.001?'<0.001':'= '+(+r[5]).toFixed(3)}`);
+/* 3.3 BIC */
+svgc('#fig33',w=>180,w=>{const L=56,R=16,T=12,B=34,H=180,mn=18600,mx=19500,X=k=>L+(k-1)/6*(w-L-R),Y=v=>T+(mx-v)/(mx-mn)*(H-T-B);let s='';
+  for(const g of [18700,19000,19300])s+=`<line class="ax" x1="${L}" x2="${w-R}" y1="${Y(g)}" y2="${Y(g)}"/>`+t(L-6,Y(g)+4,g.toLocaleString(),'end','mu');
+  s+=`<polyline fill="none" stroke="${C[0]}" stroke-width="2" points="${P.bic.map((v,i)=>X(i+1)+','+Y(v)).join(' ')}"/>`;
+  P.bic.forEach((v,i)=>{s+=`<circle cx="${X(i+1)}" cy="${Y(v)}" r="${i===3?7:5}" fill="${i===3?C[1]:C[0]}" stroke="var(--bg)" stroke-width="2" data-t="${i+1} classes: BIC ${v.toLocaleString()}"/>`+t(X(i+1),H-B+16,i+1,'middle','mu')});
+  s+=t(X(4),Y(P.bic[3])-12,'lowest: 4 classes','middle');s+=t((L+w-R)/2,H-2,'Number of classes','middle','mu');return s;});
+/* 3.4 profile heat */
+heat('#fig34',P.lca_p.map(r=>[r[0],r[1]]),P.cls,.85);
+/* 3.5 who */
+stack('#fig35',P.lca_who,P.cls);
+/* 3.6 requests */
+hbars('#fig36',P.lca_req.map(([r,v])=>[r,v]),P.cls);
+/* 3.7 windows */
+const wn=['Oct 2018 – Jan 2019','Draft EIS window','Final EIS and hearings','2021 reopening'];
+const meas=['Review adequacy questioned','Asks for better review','Wildlife and habitat','Impartiality','Asks to change the process'];
+hbars('#fig37',meas.map((m,j)=>[m,P.ev.map(e=>e[2][j])]),wn,.6);
+/* 3.8 who pays */
+stack('#fig38',[['Share of the line’s cost',null,[.107,.893,0]],['Share of filings',926,[823/926,42/926,61/926]]],['Wisconsin','Elsewhere (other MISO states, out of state)','Location unknown']);
+/* 3.9 cost geo */
+hbars('#fig39',P.cost.map(([g,n,v])=>[`${g} <small>(${n})</small>`,[v[0],v[1],v[2]]]),['Any cost issue','Ratepayer bills','Cost allocation'],.6);
+/* 3.10 winners */
+hbars('#fig310',[['Utilities, ATC or investors',[277/371]],['Wind developers or generators',[22/371]],['Other states or regions',[24/371]],['Ratepayers or the public',[22/371]]],['Share'],1);
+/* 4.1 prevalence */
+svgc('#fig41',w=>200,w=>{const L=36,R=6,T=8,B=24,H=200,n=P.prev.length,bw=(w-L-R)/n,Y=v=>T+(1-v/60)*(H-T-B);let s='';
+  for(const g of [0,20,40,60])s+=`<line class="ax" x1="${L}" x2="${w-R}" y1="${Y(g)}" y2="${Y(g)}"/>`+t(L-6,Y(g)+4,g+'%','end','mu');
+  P.prev.forEach((v,i)=>{s+=`<rect x="${L+i*bw+1}" y="${Y(v)}" width="${Math.max(bw-2,1)}" height="${Y(0)-Y(v)}" rx="1" fill="${v<2?C[1]:C[0]}" data-t="Code ranked ${i+1}: ${v}%"/>`});
+  s+=`<line x1="${L}" x2="${w-R}" y1="${Y(2)}" y2="${Y(2)}" stroke="var(--ink)" stroke-dasharray="4 3"/>`+t(w-R,Y(2)-6,'2% rule','end');
+  s+=t(L,H-6,'46 codes, most to least common','start','mu');return s;});
+/* tooltip */
+const tip=$('#tip');
+document.addEventListener('pointermove',e=>{const el=e.target.closest('[data-t]');if(!el){tip.style.opacity=0;return}tip.textContent=el.getAttribute('data-t');tip.style.opacity=1;const x=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px';});
+}
+</script>
+</body>
+</html>
