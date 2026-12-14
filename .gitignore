@@ -15,8 +15,11 @@ __pycache__/
 # Electronic Records Filing system, docket 5-CE-146.
 data/ERF Download 2026-11-16-115507/
 
-# The project lead's own hand-coding calibration check: kept private
-Hand-coding sample/
+# Hand-coding sample: shared with street addresses and contact details removed.
+# This intervenor filing lists a home address, phone and emails, so it stays
+# local; its full text is in "All 20 comments (scroll).html", redacted. The
+# unredacted folder is kept in data/private/.
+Hand-coding sample/originals/H18 - 415672*
 
 # Excel lock files left while a workbook is open
 ~$*
