@@ -17,6 +17,7 @@
 #     scripts/run_coding.sh --limit 3     # test on 3 filings
 #     scripts/run_coding.sh               # code the whole sample
 #     scripts/run_coding.sh --docket      # code the whole docket
+#     scripts/run_coding.sh --split-segment   # split_bundles.py: Haiku finds letter cuts
 # ---------------------------------------------------------------------------
 set -euo pipefail
 cd "$(dirname "$0")/.."   # run from the project folder (one up from scripts/)
@@ -31,4 +32,7 @@ fi
 # Give the key to this process only, then hand over to the Python script.
 export ANTHROPIC_API_KEY="$KEY"
 unset KEY
+if [[ "${1:-}" == "--split-segment" ]]; then
+    exec .venv/bin/python scripts/split_bundles.py --segment
+fi
 exec .venv/bin/python scripts/qual_coding.py "$@"

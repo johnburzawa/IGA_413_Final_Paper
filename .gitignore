@@ -26,3 +26,8 @@ Hand-coding sample/originals/H18 - 415672*
 
 # Full data with commenters' street addresses: stays on this Mac only
 data/private/
+
+# Census downloads for the hypothesis tests (about 120 MB): rebuild with scripts/hypothesis_tests/get_census.sh
+data/census/
+# Intermediate files of the hypothesis tests
+results/hypothesis_tests/work/

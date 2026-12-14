@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHC coding methods</title>
+<meta name="claude:search" content="A step-by-step methods chapter, written in the style of a 1990s statistics textbook with numbered equations, definitions and remarks, explaining how 1,308 public comments on the Cardinal-Hickory Creek transmission line were coded with a language model, checked, de-duplicated and prepared for reliability testing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#16171a);--ink:light-dark(#161616,#e6e3dc);--mute:light-dark(#555,#a8a49b);--hair:light-dark(#9a978f,#5a5850);--shade:light-dark(#efede6,#202125)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17.5px/1.55 "STIX Two Text","Times New Roman",Times,serif;overflow-x:clip;hyphens:auto;-webkit-hyphens:auto}
+main{max-width:760px;margin:0 auto;padding:28px max(20px,4vw) 90px}
+.rh{display:flex;justify-content:space-between;font-size:13px;font-style:italic;border-bottom:.5px solid var(--ink);padding-bottom:3px;margin-bottom:56px;color:var(--mute)}
+.chap{font-size:15px;letter-spacing:.18em;text-transform:uppercase;margin:0}
+h1{font-size:clamp(30px,4.6vw,40px);font-weight:400;line-height:1.12;margin:6px 0 10px}
+.chapline{border:0;border-top:2px solid var(--ink);margin:0 0 4px}.chapline2{border:0;border-top:.5px solid var(--ink);margin:0 0 28px}
+h2{font-size:22px;font-weight:700;margin:46px 0 12px;line-height:1.25}
+h2 .sn{display:inline-block;min-width:2.2em}
+h3{font-size:17.5px;font-weight:700;font-style:italic;margin:26px 0 6px}
+p{margin:0 0 12px;text-align:justify}
+.abs{font-size:16px;margin:0 2.5em 30px;text-align:justify}
+.abs b{font-variant:small-caps;letter-spacing:.04em}
+.eq{display:grid;grid-template-columns:1fr auto;align-items:center;margin:14px 0 16px;gap:12px}
+.eq math{font-size:19px;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.en{font-size:16px}
+math{font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
+.box{border:.75px solid var(--ink);padding:12px 16px 4px;margin:18px 0 20px}
+.box.definition{background:var(--shade)}
+.box .bh{margin-bottom:6px}
+.box.remark,.box.rationale{border:0;border-left:2px solid var(--ink);padding:2px 0 2px 16px}
+.box.example{border-style:dashed}
+.rm{font-variant:small-caps;letter-spacing:.04em;font-weight:600}
+table{border-collapse:collapse;margin:8px auto 6px;font-size:15.5px;width:100%}
+caption{caption-side:top;text-align:left;font-size:15.5px;margin-bottom:6px}
+caption b{font-variant:small-caps;letter-spacing:.04em}
+thead tr{border-top:1.5px solid var(--ink);border-bottom:.75px solid var(--ink)}
+tbody tr:last-child{border-bottom:1.5px solid var(--ink)}
+td{hyphens:manual;-webkit-hyphens:manual}.t9 td:nth-child(3){white-space:nowrap}
+th,td{padding:4px 8px;text-align:left;vertical-align:top}
+th{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto;margin:16px 0 22px}
+figure{margin:26px 0 24px}
+figcaption{font-size:15.5px;margin-top:8px;text-align:justify}
+figcaption b{font-variant:small-caps;letter-spacing:.04em}
+svg text{font-family:"STIX Two Text","Times New Roman",serif;fill:var(--ink)}
+svg .bx{fill:var(--bg);stroke:var(--ink);stroke-width:.9}
+svg .bxs{fill:var(--shade);stroke:var(--ink);stroke-width:.9}
+svg .ln{stroke:var(--ink);stroke-width:.9;fill:none}
+svg .dash{stroke-dasharray:4 3}
+.fn{font-size:14.5px;border-top:.5px solid var(--ink);width:40%;padding-top:4px;margin-top:30px}
+.fnl{font-size:14.5px;margin:0 0 4px;text-align:justify}
+sup.f{font-size:11px}
+ol.steps{padding-left:1.6em}ol.steps li{margin-bottom:6px}
+.prob{counter-reset:p}.prob>p{padding-left:2.4em;text-indent:-2.4em}
+.prob>p:before{counter-increment:p;content:counter(p) ".";display:inline-block;width:2.4em;text-indent:0;font-weight:700}
+.status{font-size:15.5px;border-top:.5px solid var(--ink);border-bottom:.5px solid var(--ink);padding:8px 0;margin:0 0 28px}
+.toc{font-size:16px;margin:0 0 10px;columns:2;column-gap:32px}
+.toc a{color:inherit;text-decoration:none}.toc a:hover{text-decoration:underline}
+.toc div{break-inside:avoid;display:flex;gap:.6em}.toc span{min-width:1.8em}
+a{color:inherit}
+@media(max-width:640px){.eq math{font-size:15.5px}.eq{gap:6px}.en{font-size:14px}}
+@media(max-width:560px){.toc{columns:1}.abs{margin:0 0 26px}}
+</style></head><body><main>
+<div class="rh"><span>IGA-413 · Cardinal–Hickory Creek, PSC docket 5-CE-146</span><span>Methods</span></div>
+<p class="chap">Chapter M</p>
+<h1>Encoding the Public Record</h1>
+<hr class="chapline"><hr class="chapline2">
+<p class="status"><span class="rm">Status.</span> All codes are first-pass model codes, not yet
+reviewed by a person. Step 7 tests them.</p>
+
+<h2><span class="sn">1</span>Population and Unit</h2>
+<p>The population is every public filing in PSC docket 5-CE-146: <i>N</i> = 1,308 (1,108 from the
+2018–2019 review, 198 from the 2021–2022 reopening, 2 from 2024). The unit of analysis is the
+<i>filing</i>. Our question is who raised what, so one letter is one voice, however long.</p>
+
+<h2><span class="sn">2</span>Readable Filings</h2>
+<p>Forty-five filings have no reliable text. Eleven are bundles of many
+separate comments; one stance for hundreds of letters would be meaningless, so they await splitting
+by hand. The remaining 1,252 were coded. The 73 longer than 12,000 characters were coded
+in a separate run that read each document in full.</p>
+
+<h2><span class="sn">3</span>The Instrument</h2>
+<p>Codebook v3 was fixed after reading a 68-filing familiarization sample and testing its fit on a
+second sample. It holds 46 issue codes in seven families, plus stance, justice frame (distributive,
+procedural, recognition; more than one may apply), filer type, tie to the land, evidence,
+specificity and requested action. An issue counts as <i>mentioned</i> only if the filing argues it
+in at least a sentence; exactly one issue is <i>primary</i>.</p>
+
+<h2><span class="sn">4</span>The Coding Model</h2>
+<p>Claude Haiku 5.5, approved by the instructor, coded each filing once on 12–13 December 2026, at a
+cost of about $1. Every filing received identical instructions: the codebook, a rule for each field,
+and the directive to code only what the filing says. Answers were restricted to codebook values.
+The gain is consistency: the rules do not drift as a human coder's might. Consistency is not
+correctness; step 7 measures that.</p>
+
+<h2><span class="sn">5</span>Mechanical Checks</h2>
+<p>Scripts flagged quotes not found verbatim in the filing (28) and answers with more than eight
+issue codes (48), corrected web-form status from the docket (20), and dropped two superseded
+versions, leaving 1,250.</p>
+
+<h2><span class="sn">6</span>Form Letters</h2>
+<p>Two web filings belong to the same group if they share a sentence of 15 or more words that appears
+in at least three filings. This finds 24 groups covering 152 filings. One group, long filings quoting
+the same passages, is not a true form letter. For the other 23, only the earliest copy is kept
+(<i>w<sub>i</sub></i> = 1; other copies <i>w<sub>i</sub></i> = 0), so the analysis base is</p>
+<div class="eq"><math display="block"><mrow><mi>n</mi><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mn>1,250</mn><mo>−</mo><mrow><mo>(</mo><mn>144</mn><mo>−</mo><mn>23</mn><mo>)</mo></mrow><mo>=</mo><mn>1,129</mn></mrow></math><span class="en">(1)</span></div>
+<p>and the share raising issue <i>j</i> (<i>x<sub>ij</sub></i> = 1) is</p>
+<div class="eq"><math display="block"><mrow><msub><mi>p̂</mi><mi>j</mi></msub><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msub><mi>x</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub></mrow></mfrac></mrow></math><span class="en">(2)</span></div>
+<p>A 30-copy campaign is one text, not thirty voices. This matters most in 2021, when form letters
+are 26 per cent of filings, against 9 per cent in 2018–2019. The 51 filings by parties to the
+contested case are tagged from the docket, and every share is also computed without them.</p>
+
+<h2><span class="sn">7</span>Reliability</h2>
+<p>Two researchers independently code 20 filings, drawn at random (seed 1216) within strata (comment
+windows, PDFs, two form letters, one supporter) from filings neither had read. They reconcile their
+codes, and the model is scored against the agreed set using Krippendorff's α:</p>
+<div class="eq"><math display="block"><mrow><mi>α</mi><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>D</mi><mi>o</mi></msub><msub><mi>D</mi><mi>e</mi></msub></mfrac></mrow></math><span class="en">(3)</span></div>
+<p>where <i>D<sub>o</sub></i> is observed disagreement and <i>D<sub>e</sub></i> the disagreement
+expected by chance. Unlike percent agreement, α is not
+flattered by rare codes. The rule, fixed before scoring, is to accept a code at
+α ≥ 0.80, treat it as tentative from 0.67 to 0.80, and merge or drop it below 0.67 or below 2 per
+cent prevalence.</p>
+<div class="box remark"><p class="bh"><b>Remark.</b></p><p>Twenty filings support pooled figures, not
+per-code ones. The 2021 rule that opposing rescission counts as support was given to the hand coders
+but not the model, a known source of error.</p></div>
+</main></body></html>

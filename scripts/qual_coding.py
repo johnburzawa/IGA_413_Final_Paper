@@ -81,6 +81,9 @@ DOCKET_WORKBOOK = DATA_DIR / "5-CE-146_Public_Comments_Analysis.xlsx"
 DOCKET_SHEET = "Comments"
 DOCKET_OUTPUT_WORKBOOK = RESULTS_DIR / "5-CE-146_CODED.xlsx"
 DOCKET_CHECKPOINT_FILE = CHECKPOINT_DIR / "coding_checkpoint_docket.jsonl"
+# The bundles cut into single comments by scripts/split_bundles.py. When this
+# file exists, its pieces are added to the docket as extra rows.
+BUNDLE_PIECES_WORKBOOK = DATA_DIR / "bundle_comments.xlsx"
 
 # Which model codes the filings. Names starting with "claude" use the
 # Anthropic API; anything else is treated as a local Ollama model.
@@ -109,11 +112,29 @@ OLLAMA_URL = "http://localhost:11434/api/chat"
 # Only used for gpt-oss models; other models (e.g. Phi-4) lack this setting.
 REASONING_EFFORT = "low"
 
-# Filings longer than this are NOT sent to any model: they are marked
-# "HAND" in the output and coded by hand instead (3 of the 68 in the sample).
-# Claude could read them, but the local sensitivity model can't, and both
-# runs must code the same filings for the comparison to be fair.
+# Filings longer than this are left out of a normal run and marked "HAND".
+# (The limit was set so the local Phi-4 model could code the same filings.)
+# Run with --long to code them with Claude, which can read them in full;
+# only the BUNDLES below then stay for hand coding.
 MAX_TEXT_CHARS = 12_000
+
+# Long PDFs that are packets of MANY separate comments, not one document.
+# One stance or primary issue for a whole packet would be meaningless, so
+# these are never sent to the model: split them or code them by hand.
+# (PSC Ref -> what the packet is)
+BUNDLES = {
+    358980: "postal-mail scoping comments received after Jan 4, 2019",
+    359075: "postal-mail scoping comments received by Jan 4, 2019 (Part 1)",
+    359323: "scoping comments received by email",
+    363781: "draft-EIS comments filed by April 9, 2019",
+    364277: "draft-EIS comments received by email",
+    372044: "appearance slips from hearing speakers",
+    372053: "hearing comments from non-speakers, Part 1",
+    372054: "hearing comments from non-speakers, Part 2",
+    372055: "hearing comments from non-speakers, Part 3",
+    372056: "hearing comments from non-speakers, Part 4",
+    372182: "online petition (Driftless Defenders), mostly signatures",
+}
 
 # ---------------------------------------------------------------------------
 # The coding fields: the yellow columns in the Sample tab.
@@ -257,6 +278,32 @@ def load_docket(path: Path) -> pd.DataFrame:
                            .agg("".join, axis=1))
     docket.insert(0, "Sample ID", "PSC " + docket["PSC Ref"].astype(str))
     print(f"Loaded docket: {len(docket)} filings")
+
+    # Add the single comments cut from the bundles (one row each), placed
+    # right after their bundle. The bundle rows themselves stay, so the
+    # docket's own 1,308 rows are all still there.
+    if BUNDLE_PIECES_WORKBOOK.exists():
+        pieces = pd.read_excel(BUNDLE_PIECES_WORKBOOK, sheet_name="Comments")
+        piece_text = [c for c in pieces.columns
+                      if c == "Text" or str(c).startswith("Text (cont")]
+        pieces["Full text"] = (pieces[piece_text].fillna("").astype(str)
+                               .agg("".join, axis=1))
+        pieces = pieces.drop(columns=piece_text)
+        docket["From bundle"] = pd.NA
+        docket["_order"] = range(len(docket))
+        parent_order = docket.set_index("PSC Ref")["_order"]
+        pieces["_order"] = pieces["PSC Ref"].map(parent_order) + pieces["Piece"] / 10_000
+        docket = (pd.concat([docket, pieces], ignore_index=True)
+                  .sort_values("_order").drop(columns="_order").reset_index(drop=True))
+        for c in ["From bundle", "Piece"]:
+            docket[c] = docket[c].astype("Int64")   # whole numbers, blank if not a piece
+        # Show the bundle columns next to the PSC Ref.
+        cols = list(docket.columns)
+        for c in ["Bundle contents", "Piece", "From bundle"]:
+            cols.remove(c)
+            cols.insert(cols.index("PSC Ref") + 1, c)
+        docket = docket[cols]
+        print(f"Added {len(pieces)} comments split from the bundles")
     return docket
 
 
@@ -398,8 +445,8 @@ def call_claude(filing: pd.Series, codebook: pd.DataFrame) -> dict:
         # No key in the code: the SDK finds the `ant auth login` sign-in or
         # the ANTHROPIC_API_KEY environment variable by itself.
         # Retry brief network drops (a full-docket run once stopped after
-        # three time-outs in a row) and allow up to 2 minutes per request.
-        _claude_client = anthropic.Anthropic(max_retries=6, timeout=120)
+        # three time-outs in a row) and allow up to 10 minutes per request (long filings).
+        _claude_client = anthropic.Anthropic(max_retries=6, timeout=600)
 
     response = _claude_client.messages.create(
         model=MODEL_NAME,
@@ -597,9 +644,16 @@ def about_sheet(out: pd.DataFrame) -> pd.DataFrame:
         ("Made by", "scripts/qual_coding.py; see README.md in the project folder."),
         ("Codebook", "Issue codes and definitions: Codebook tab of data/Familiarization_Sample.xlsx."),
         ("Rows", f"{len(out)} filings: " + "; ".join(f"{v} {k}" for k, v in counts.items())),
-        ("Coded by", "Model name = coded by that model. HAND = longer than "
-         f"{MAX_TEXT_CHARS:,} characters, to be coded by hand. NO TEXT = no reliable "
-         "text (mostly scanned PDFs): read the original filing."),
+        ("Coded by", "Model name = coded by that model. SPLIT (bundle) = a packet of many "
+         "separate comments, cut into one row per comment (the rows numbered "
+         "'PSC <ref>-001' onward, with 'From bundle' filled in); do not count the packet row "
+         "as well. HAND (bundle) = a packet not yet split. NO COMMENT = a hearing form "
+         "with nothing written on it. NOT A COMMENT = a cover sheet or notice inside a "
+         "packet. HAND = longer than "
+         f"{MAX_TEXT_CHARS:,} characters and not yet coded (run with --long). NO TEXT = "
+         "no reliable text (mostly scanned PDFs, and handwritten hearing forms whose scan "
+         "is unreadable; no images were sent to the model): read the original filing. Check notes "
+         "starting 'Long filing' mark codes that summarize a long document."),
         ("Check notes", "Problems the script found: values removed, a quote it could not "
          "find in the text, or more than 8 issue codes. Review these rows first."),
         ("Reviewed by human", "Blank until a person has checked the row."),
@@ -635,6 +689,10 @@ def main() -> None:
                         help="code the whole docket instead of the 68-filing sample")
     parser.add_argument("--export-only", action="store_true",
                         help="rebuild the results workbook from the checkpoint; no model calls")
+    parser.add_argument("--bundles", action="store_true",
+                        help="code only the comments split from the bundles (split_bundles.py)")
+    parser.add_argument("--long", action="store_true",
+                        help="code the filings over MAX_TEXT_CHARS (except bundles)")
     args = parser.parse_args()
 
     # In docket mode, read and write the docket files instead.
@@ -651,29 +709,76 @@ def main() -> None:
     sample = load_docket(DOCKET_WORKBOOK) if args.docket else load_sample(INPUT_WORKBOOK)
     coded = {} if args.dry_run else load_checkpoint()
 
-    # Set aside filings too long for the model: they are coded by hand.
-    # They get a row in the output marked "HAND" so nothing goes missing.
+    # Rows that are single comments cut from a bundle (split_bundles.py).
+    if "From bundle" in sample.columns:
+        is_piece = sample["From bundle"].notna()
+    else:
+        is_piece = pd.Series(False, index=sample.index)
+
     # Filings without reliable text (mostly scanned PDFs) can't be coded
     # from the text at all: mark them so they are not silently missing.
+    # Bundle pieces left out (handwriting, blank forms, cover sheets) say why.
     no_text = sample["Reliable text (1/0)"] != 1
-    for _, filing in sample[no_text].iterrows():
-        coded[filing["Sample ID"]] = {
-            "Coded by": "NO TEXT",
-            "Check notes": "No reliable text: read the original filing",
-        }
+    for i, filing in sample[no_text].iterrows():
+        if is_piece[i]:
+            note = str(filing.get("Text quality note", ""))
+            label = ("NOT A COMMENT" if note.startswith("Not a comment")
+                     else "NO COMMENT" if note.startswith("Form has no")
+                     else "NO TEXT")
+            coded[filing["Sample ID"]] = {"Coded by": label, "Check notes": note}
+        else:
+            coded[filing["Sample ID"]] = {
+                "Coded by": "NO TEXT",
+                "Check notes": "No reliable text: read the original filing",
+            }
     if no_text.any():
         print(f"Filings without reliable text: {no_text.sum()}")
 
-    too_long = ~no_text & (sample["Full text"].str.len() > MAX_TEXT_CHARS)
-    for _, filing in sample[too_long].iterrows():
-        coded[filing["Sample ID"]] = {
-            "Coded by": "HAND",
-            "Check notes": f"Longer than {MAX_TEXT_CHARS:,} characters: code by hand",
-        }
-    print(f"Long filings left for hand coding: {too_long.sum()}")
+    # Bundles of many comments are never coded as a whole. Once split, the
+    # bundle row points to its pieces; until then it stays for hand coding.
+    refs = sample["PSC Ref"] if "PSC Ref" in sample.columns else pd.Series(index=sample.index, dtype=object)
+    bundle = ~no_text & ~is_piece & refs.isin(BUNDLES)
+    for _, filing in sample[bundle].iterrows():
+        n_pieces = int((is_piece & (refs == filing["PSC Ref"])).sum())
+        if n_pieces:
+            coded[filing["Sample ID"]] = {
+                "Coded by": "SPLIT (bundle)",
+                "Check notes": f"Packet of many comments ({BUNDLES[filing['PSC Ref']]}): "
+                               f"split into {n_pieces} rows, {filing['Sample ID']}-001 onward. "
+                               "Don't count this row as well",
+            }
+        else:
+            coded[filing["Sample ID"]] = {
+                "Coded by": "HAND (bundle)",
+                "Check notes": f"Packet of many comments ({BUNDLES[filing['PSC Ref']]}): "
+                               "split or code by hand",
+            }
+    if bundle.any():
+        print(f"Bundle rows (never coded as a whole): {bundle.sum()}")
 
-    # Work out which filings still need coding.
-    to_do = sample[~no_text & ~too_long & ~sample["Sample ID"].isin(coded)]
+    # Long filings: coded only with --long; otherwise left for hand coding.
+    # (A long filing coded on an earlier --long run keeps its codes.)
+    # Bundle pieces are coded whatever their length, by --bundles.
+    too_long = ~no_text & ~bundle & ~is_piece & (sample["Full text"].str.len() > MAX_TEXT_CHARS)
+    if not args.long:
+        for _, filing in sample[too_long].iterrows():
+            if filing["Sample ID"] not in coded:
+                coded[filing["Sample ID"]] = {
+                    "Coded by": "HAND",
+                    "Check notes": f"Longer than {MAX_TEXT_CHARS:,} characters: "
+                                   "code by hand, or run with --long",
+                }
+        print(f"Long filings not coded in this run: {too_long.sum()}")
+
+    # Work out which filings still need coding. --long and --bundles each
+    # code ONLY their own group, so they never touch the other filings.
+    if args.bundles:
+        eligible = is_piece & ~no_text
+    elif args.long:
+        eligible = too_long
+    else:
+        eligible = ~no_text & ~bundle & ~too_long & ~is_piece
+    to_do = sample[eligible & ~sample["Sample ID"].isin(coded)]
     if args.limit:
         to_do = to_do.head(args.limit)
     if args.export_only:
@@ -704,6 +809,21 @@ def main() -> None:
         if MODEL_NAME.startswith("claude") and not args.dry_run:
             print(f"    estimated spend so far: ${spent_usd:.4f}")
         record = validate(answer, filing, valid_codes)
+        # Flag long filings, and copies or superseded versions, for review.
+        extra = []
+        if len(filing["Full text"]) > MAX_TEXT_CHARS:
+            extra.append(f"Long filing ({len(filing['Full text']):,} characters): "
+                         "codes summarize the whole document")
+        if is_piece[filing.name]:
+            extra.append(str(filing.get("Text quality note", "")))
+        if "replaced by PSC Ref" in str(filing.get("PSC description", "")) and not is_piece[filing.name]:
+            extra.append("Superseded version (see PSC description): don't count twice")
+        same_text = sample[(sample["Full text"] == filing["Full text"])
+                           & (sample["Sample ID"] != filing["Sample ID"])]
+        if len(same_text):
+            extra.append("Same text as " + ", ".join(same_text["Sample ID"])
+                         + ": don't count twice")
+        record["Check notes"] = " | ".join([n for n in [record["Check notes"]] + extra if n])
         record["Sample ID"] = filing["Sample ID"]
         record["Coded by"] = "dry run" if args.dry_run else MODEL_NAME
         coded[filing["Sample ID"]] = record

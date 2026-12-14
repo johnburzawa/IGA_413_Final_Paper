@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHC codebook guide</title>
+<meta name="claude:search" content="A guide to a qualitative codebook for public comments on an electricity transmission line: what each judgment-based code means, how it was assigned, and real example quotes, with notes on where the coding is loose. Also a coding manual, codebook appendix or coder training guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#12161b);--ink:light-dark(#1a1a1a,#e8e6e1);--mute:light-dark(#5b6168,#a3aab2);
+--spot:light-dark(#1d4f86,#8cb8e8);--tint:light-dark(#e9f0f8,#1b2633);--tint2:light-dark(#f4f4f1,#1a1d21);--rule:light-dark(#1a1a1a,#cfd3d8);--hair:light-dark(#c9ced4,#3a424b);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "STIX Two Text","Times New Roman",Times,serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:0 max(20px,4vw) 80px}
+h1,h2,h3,h4,.cap,.lg,.bl,.kc h4,nav,th,.sum td,.tag,small,.note{font-family:"Source Sans 3","Helvetica Neue",Arial,sans-serif}
+header{background:var(--spot);color:light-dark(#fff,#0f1419);padding:48px max(20px,4vw) 36px}
+header div{max-width:860px;margin:0 auto}
+header p.k{margin:0 0 10px;font:600 15px "Source Sans 3",sans-serif;opacity:.85}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 14px;font-weight:700}
+header p{max-width:62ch;margin:0;font-size:18px}
+nav{display:flex;gap:6px 18px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--hair);font-size:15px}
+nav a{color:var(--spot);text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+h2{font-size:28px;line-height:1.15;margin:64px 0 6px;padding-top:14px;border-top:3px solid var(--rule)}
+h2 .n,h3 .n{color:var(--spot);margin-right:.4em}
+h3{font-size:21px;margin:40px 0 4px;line-height:1.2}
+h4{font-size:16px;margin:22px 0 4px;color:var(--spot)}
+p{margin:0 0 14px}
+.qa{border-left:4px solid var(--spot);padding:4px 0 4px 16px;margin:16px 0 18px}
+.qa p{margin:0 0 6px}
+.kc{background:var(--tint);margin:22px 0;padding:0 18px 12px;border-top:3px solid var(--spot)}
+.kc h4{margin:0 -18px 10px;padding:8px 18px;background:var(--spot);color:light-dark(#fff,#0f1419);font-size:15px}
+.kc p:last-child{margin-bottom:4px}
+.eq{display:flex;align-items:center;gap:12px;margin:14px 0;font-style:italic;overflow-x:auto}
+.eq span:first-child{flex:1;text-align:center;white-space:nowrap}.eq span:last-child{font-style:normal;color:var(--mute)}
+figure{margin:26px 0 30px;padding:14px 0 6px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.cap{font-size:15px;margin:0 0 12px;line-height:1.35}.cap b{color:var(--spot)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.4}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;margin:0 0 10px;color:var(--mute)}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.br{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 12px;align-items:center;margin:7px 0}
+.bl{font-size:14px;line-height:1.2}.bl small{color:var(--mute)}
+.bw{display:flex;align-items:center;gap:6px;height:15px;margin:2px 0}
+.b{height:100%;border-radius:0 4px 4px 0;min-width:2px;flex:none}
+.bw span{font:13px "Source Sans 3",sans-serif;color:var(--ink)}
+.st{display:flex;height:26px;gap:2px}
+.st div{display:flex;align-items:center;justify-content:center;font:600 12px "Source Sans 3",sans-serif;overflow:hidden}
+.st div:last-child{border-radius:0 4px 4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:4px 0}
+th{font-weight:600;font-size:13px;text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:bottom}
+thead tr:first-child th{border-top:2px solid var(--rule)}
+td{padding:5px 8px;border-bottom:1px solid var(--hair);vertical-align:top}
+tbody tr:last-child td{border-bottom:2px solid var(--rule)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.heat td.num{text-align:center;font-family:"Source Sans 3",sans-serif;font-size:14px}
+.sum td{font-size:14px}.sum td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:3px;white-space:nowrap}
+.g1{background:light-dark(#d8ecdf,#1f3a2a);color:light-dark(#1d5a33,#9fd8b2)}.g2{background:light-dark(#fbeccc,#3d3117);color:light-dark(#7a5208,#f0cd85)}.g3{background:light-dark(#f6dcd4,#3e2620);color:light-dark(#8a2f15,#f0b4a0)}
+.place{background:var(--tint2);padding:12px 16px;margin:18px 0;border:1px solid var(--hair)}
+.place p{margin:0 0 6px}.place p:last-child{margin:0}
+svg{display:block;width:100%;overflow:visible}
+svg text{font:12px "Source Sans 3",sans-serif;fill:var(--ink)}
+svg .ax{stroke:var(--hair)}svg .mu{fill:var(--mute)}
+.status{background:var(--tint2);border:1px solid var(--hair);padding:12px 16px;margin:24px 0;font-size:15px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:13px/1.3 "Source Sans 3",sans-serif;padding:5px 8px;border-radius:4px;opacity:0;max-width:260px;z-index:9}
+[data-t]{cursor:default}
+a{color:var(--spot)}
+@media(max-width:600px){.br{grid-template-columns:minmax(0,1fr)}.bl{margin-top:6px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font:600 12px "Source Sans 3",sans-serif;color:var(--mute)}.stack td:empty{display:none}}
+
+.ex{margin:12px 0 16px;padding:10px 16px 8px;border-left:3px solid var(--hair);background:var(--tint2)}
+.ex blockquote{margin:0 0 6px;font-style:italic}
+.ex .src{font:13px "Source Sans 3",sans-serif;color:var(--mute);margin:0 0 6px}
+.ex p:last-child{margin:0}
+.item{margin:30px 0 10px}
+.item h3{margin:0 0 2px}
+.prev{font:14px "Source Sans 3",sans-serif;color:var(--mute);margin:0 0 10px}
+.watch{border:1px solid light-dark(#e3b85c,#7a5a1a);background:light-dark(#fdf6e6,#2a2214);padding:10px 14px;margin:12px 0;font-size:15px}
+.watch b{color:light-dark(#7a5208,#f0cd85)}
+.toc{columns:2 16em;font:15px/1.7 "Source Sans 3",sans-serif;margin:10px 0 0;padding:0;list-style:none}
+.toc a{text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<header><div>
+<p class="k">IGA-413 · Cardinal–Hickory Creek, PSC docket 5-CE-146 · Codebook guide, December 2026</p>
+<h1>What the codes mean, with real examples</h1>
+<p>A guide to the parts of the codebook that call for judgment: what each code means, how it was assigned, and a filing that shows it. Notes in yellow mark where the coding so far looks loose.</p>
+</div></header>
+<main>
+
+<div class="status"><b>How to read this guide.</b> Each public comment filed with the Public Service Commission of Wisconsin (PSC) on the Cardinal–Hickory Creek transmission line was coded by an AI model, Claude Haiku 5.5, using the project codebook: a fixed list of categories for who wrote the filing, what it argues and what it asks for. No person has reviewed those codes yet. This guide covers the categories that are not obvious from their names. For each one it gives the definition, what it means, the rule the model was given, how many of the 1,129 analysed filings carry it (each form letter counted once), and one or more real examples.</div>
+<p>The examples were chosen by reading short filings from members of the public that the model gave the code, and picking ones where the fit is clear. Quotes are copied word for word, spelling errors included, and cited by the PSC's reference number. Writers' names are left out. Where the model's use of a code looked wrong in the filings read for this guide, a yellow note says so. These notes come from reading, not from a systematic check: the hand coding of 20 filings will measure agreement properly.</p>
+<ul class="toc"><li><a href="#frame">1 Justice frame</a></li><li><a href="#stance">2 Stance</a></li><li><a href="#object">3 Object of objection</a></li><li><a href="#tie">4 Tie to the land, and claimed identity</a></li><li><a href="#issues">5 Issue codes: mentioned and primary</a></li><li><a href="#need">6 Issue codes that need judgment: need and energy</a></li><li><a href="#cost">7 Issue codes that need judgment: cost</a></li><li><a href="#place">8 Issue codes that need judgment: place-based harms</a></li><li><a href="#process">9 Issue codes that need judgment: process</a></li><li><a href="#comp">10 Issue codes that need judgment: compensation and route</a></li><li><a href="#evidence">11 Evidence type</a></li><li><a href="#spec">12 Specificity</a></li><li><a href="#req">13 Requested action</a></li><li><a href="#watch">14 Decisions for hand coders</a></li></ul>
+<section id="frame">
+<h2><span class="n">1</span>Justice frame</h2>
+<p>The justice frame records <i>what kind of fairness claim</i> a filing makes, if any. It comes from the energy-justice literature, which separates three questions about an energy project: who gets the costs and benefits (distributive justice), whether the decision was made fairly (procedural justice), and whether the people affected are acknowledged and respected for who they are (recognition justice). A filing can make more than one kind of claim, so more than one frame can be coded; 17% of filings carry two. A filing that objects without any fairness claim, for example "it is ugly", gets <i>None</i>.</p><div class="kc"><h4>How it was determined</h4><p>The model was given this rule: "Distributive = who bears costs/gets benefits; Procedural = fairness of the process; Recognition = respect for a group's identity, culture or way of life." It could pick one or more of the three, or None. Like every field, it was told to "code only what the filing itself says; do not infer." The frame is a judgment about the <i>argument</i>, not about the topic: a filing about scenery can be distributive (we bear the harm, others get the power), recognition (this is who we are) or None (it is beautiful).</p></div>
+<div class="item">
+<h3>Distributive</h3>
+<p class="prev">725 of 1,129 filings (64%)</p>
+<p><b>Definition.</b> Who bears the costs and harms, and who gets the benefits.</p>
+<p><b>What it means.</b> The claim is that the burdens and benefits are spread unfairly: one group pays or suffers while another gains. The clearest cases name both sides.</p>
+<div class="ex"><blockquote>“The only &#x27;winners&#x27; are the builders”</blockquote><p class="src">PSC REF# 354281 · 2018–2019 review</p><p><b>Why it fits.</b> Names who gains (the utility and out-of-state customers) against the region that hosts the line. This is the core distributive claim: burden here, benefit elsewhere.</p></div>
+<div class="ex"><blockquote>“My concern is the danger we will be putting our children ever day if these high voltage lines are allowed to come through our community. We are not an electrical user and have no need for them.”</blockquote><p class="src">PSC REF# 356716 · 2018–2019 review</p><p><b>Why it fits.</b> From an Amish school board member. The community would carry the risk but uses no electricity, so it gets nothing in return.</p></div>
+<div class="watch"><b>Watch for.</b> The model treats Distributive as the default: it codes almost any harm to the writer this way. A beekeeper who writes that the line "will interfere with my bee activity" (PSC REF# 353255) is coded Distributive, although the filing says nothing about who benefits. A strict reading would code that None. Hand coders should decide whether Distributive needs an unfair <i>split</i>, or only a harm.</div>
+</div>
+<div class="item">
+<h3>Procedural</h3>
+<p class="prev">255 of 1,129 filings (23%)</p>
+<p><b>Definition.</b> Whether the decision was made fairly, openly and by neutral deciders.</p>
+<p><b>What it means.</b> The claim is about the process, not the outcome: who decides, whether the public was heard, whether the deciders are impartial, which forum should rule.</p>
+<div class="ex"><blockquote>“My opposition to this project is that it seems to deny the wishes of a majority of citizens in the townships, municipalities and counties along the route. Embedded in American law and culture is the idea o the consent of the govern.”</blockquote><p class="src">PSC REF# 371228 · 2018–2019 review</p><p><b>Why it fits.</b> The objection is that the decision ignores the majority of the people affected: a claim about whose voice should count.</p></div>
+<div class="ex"><blockquote>“The courts, not the PSC , should decide whether or not to rescind the permit for the Cardinal Hickory Creek transmission line, and if it is determined that this issue should be heard again, it should be the full process, giving maximum opportunity for public intervenors.”</blockquote><p class="src">PSC REF# 415679 · 2021–2022 reopening</p><p><b>Why it fits.</b> A 2021 filing about which body should decide and how open the process should be. It takes no position on the line itself.</p></div>
+</div>
+<div class="item">
+<h3>Recognition</h3>
+<p class="prev">81 of 1,129 filings (7%)</p>
+<p><b>Definition.</b> Respect for a group&#x27;s identity, culture or way of life.</p>
+<p><b>What it means.</b> The claim is that a particular people, community or way of life is being overlooked or erased, not just that something they own or enjoy will be harmed. It is the hardest frame to code and the rarest.</p>
+<div class="ex"><blockquote>“it was erected in 1901 in memory of Norwegian settlers who were buried on this site from 1847 to 1863. Every summer we have visitors who are interested in walking out to the monument to take photos and study the names chiseled into the stone. The monument has significance as a sacred burial ground and historic site as well. It would be a travesty if towering metal structures entered the camera lens and destroyed the solemnity and beauty of this precious place to many people, especially those with ancestors buried there.”</blockquote><p class="src">PSC REF# 356262 · 2018–2019 review</p><p><b>Why it fits.</b> A burial monument to Norwegian settlers: the harm is to a community's heritage and its descendants, not to the writer's property.</p></div>
+<div class="ex"><blockquote>“The small town culture here consists of multiple generation farmers and businesses. Just as the Transcontinental Railroad was a huge contributor in destroying the American Indian way of life so will be the CHC transmission lines to our small town culture and unique natural habitat.”</blockquote><p class="src">PSC REF# 370936 · 2018–2019 review</p><p><b>Why it fits.</b> Names a way of life (multi-generation farm towns) and compares its loss to the destruction of a culture.</p></div>
+<div class="ex"><blockquote>“They buy attractive building sites and now want to preserve their viewshed without regard for our native opinions.”</blockquote><p class="src">PSC REF# 363764 · 2018–2019 review</p><p><b>Why it fits.</b> A supporter of the line. It shows recognition can cut both ways: the writer says long-time residents are being drowned out by newcomers.</p></div>
+<div class="watch"><b>Watch for.</b> The line between Recognition and a landscape argument is thin. PSC REF# 370736 is coded Recognition, but it is mostly about scenery and ends "Please listen to those of us that live here", which is closer to Procedural. A workable rule: Recognition only when the filing names a group, culture or way of life, not just a place.</div>
+</div>
+<div class="item">
+<h3>None</h3>
+<p class="prev">270 of 1,129 filings (24%)</p>
+<p><b>Definition.</b> No fairness claim.</p>
+<p><b>What it means.</b> The filing objects, supports or asks a question without saying that anything is unfair. Many sincere, strongly felt comments fall here.</p>
+<div class="ex"><blockquote>“This is a unique landscape, when I walk the ridge I&#x27;m filled with peace. If the towers were built, they would loom on the horizon and I would feel anger and frustration.”</blockquote><p class="src">PSC REF# 356577 · 2018–2019 review</p><p><b>Why it fits.</b> A real and personal harm, but the writer does not say who gains, that the process was unfair, or that a group is disrespected.</p></div>
+</div>
+</section>
+<section id="stance">
+<h2><span class="n">2</span>Stance</h2>
+<p>Stance is the filing's position on the line. Exactly one value is coded. Most filings are easy; the judgment calls are between Oppose and Conditional, and in 2021, when many filings took a position on rescinding the permit rather than on the line.</p><div class="kc"><h4>How it was determined</h4><p>The model chose one of Oppose, Support, Conditional or Neutral/question, with the rule: "'Conditional' = accepts the line only with changes (e.g. buried, rerouted)."</p></div>
+<div class="item">
+<h3>Conditional</h3>
+<p class="prev">23 of 1,129 filings (2%)</p>
+<p><b>Definition.</b> Accepts the line only with changes, such as burying or rerouting it.</p>
+<p><b>What it means.</b> The writer is not against the project as such, only against how or where it is built. A filing that asks for a reroute but says it opposes the line in any form is Oppose.</p>
+<div class="ex"><blockquote>“My Suggestion to have the line run on north side of highway 18. Why so that it will be farther away from my home”</blockquote><p class="src">PSC REF# 356442 · 2018–2019 review</p><p><b>Why it fits.</b> Asks only for the line to be moved across the highway. Nothing in the filing objects to the line itself.</p></div>
+<div class="watch"><b>Watch for.</b> PSC REF# 370735 is coded Conditional because it suggests a better site, but it also says "I do not support the line being 345 kV", which rejects the project as proposed. That reads as Oppose.</div>
+</div>
+<div class="item">
+<h3>Neutral/question</h3>
+<p class="prev">74 of 1,129 filings (7%)</p>
+<p><b>Definition.</b> No position on the line: a question, a list of concerns, or a comment on the process only.</p>
+<p><b>What it means.</b> Used for filings that ask for information, raise concerns without taking sides, or address only how the case is run.</p>
+<div class="ex"><blockquote>“I&#x27;m writing to express support for whatever decision the WPSC makes”</blockquote><p class="src">PSC REF# 363648 · 2018–2019 review</p><p><b>Why it fits.</b> Support for the regulator, not for the line: the writer takes no side.</p></div>
+<div class="ex"><blockquote>“Concerns: 1) Stray voltage 2) Soil compaction and amount of ground disturbed 3) Amount of maintenance access roads 4) Affect of TV and phone reception 5) Height and width of lines 6) Because of 3 creek crossings amount of travel on access roads”</blockquote><p class="src">PSC REF# 354279 · 2018–2019 review</p><p><b>Why it fits.</b> A list of concerns with no stated position.</p></div>
+</div>
+<div class="item">
+<h3>Support</h3>
+<p class="prev">24 of 1,129 filings (2%)</p>
+<p><b>Definition.</b> Favors the line.</p>
+<p><b>What it means.</b> Rare among public comments; most support comes from parties to the case.</p>
+<div class="ex"><blockquote>“I&#x27;m in favor of this power line”</blockquote><p class="src">PSC REF# 353685 · 2018–2019 review</p><p><b>Why it fits.</b> Plain support, for grid and clean-energy reasons.</p></div>
+</div>
+<div class="item">
+<h3>The 2021 rule</h3>
+<p class="prev">147 filings from 2021–2022</p>
+<p><b>Definition.</b> Code the position on the line itself, not on rescinding the permit.</p>
+<p><b>What it means.</b> In 2021 the applicants asked the PSC to rescind and reopen the permit so that it could be decided again without the commissioner whose contacts were in question. Opponents split: some welcomed rescission as a way to cancel the line, others asked the PSC to leave the permit alone so the courts could rule on bias. So a filing's view on rescission does not tell you its view on the line.</p>
+<div class="ex"><blockquote>“Canceling authorIzation for construction of the CHC Power line is the right thing to do. It never should have been authorized to begin with.”</blockquote><p class="src">PSC REF# 415637 · 2021–2022 reopening</p><p><b>Why it fits.</b> Supports rescission, but clearly opposes the line, so it is Oppose.</p></div>
+<div class="watch"><b>Watch for.</b> Two 2021 opponents who asked the PSC not to rescind (so the courts could rule) were coded Support in error (PSC REF# 415739 and 415736).</div>
+</div>
+</section>
+<section id="object">
+<h2><span class="n">3</span>Object of objection</h2>
+<p>What the filing objects to. Several values can apply. This separates opposition to the project from opposition to one route, and from complaints about the process.</p><div class="kc"><h4>How it was determined</h4><p>One or more of: the line as a whole, a specific route or segment, the substation, the review process, the 2021 reopening, or None (for supporting and neutral filings). The model's rule was simply "what the filing objects to".</p></div>
+<div class="item">
+<h3>A specific route or segment</h3>
+<p class="prev">128 of 1,129 filings (11%)</p>
+<p><b>Definition.</b> One route option, segment or tower location, not the project.</p>
+<p><b>What it means.</b> The test is whether the filing would be satisfied if the line went somewhere else.</p>
+<div class="ex"><blockquote>“we strongly urge that the alternate route be abandoned to exclude our current home as we have already far surpassed our share of this public burden.”</blockquote><p class="src">PSC REF# 356161 · 2018–2019 review</p><p><b>Why it fits.</b> Objects to the alternate route only.</p></div>
+<div class="watch"><b>Watch for.</b> Some filings are coded with this value just because the line crosses the writer's land, even when they oppose the whole project. Code a route or segment only when the filing distinguishes one route from another.</div>
+</div>
+<div class="item">
+<h3>The review process</h3>
+<p class="prev">142 of 1,129 filings (13%)</p>
+<p><b>Definition.</b> How the case is being run.</p>
+<p><b>What it means.</b> Covers hearings, notice, the environmental review, the commissioners' conduct.</p>
+<div class="ex"><blockquote>“I spoke tonight in Dodgeville, I wanted to make a note that the PSC Commissioners exited the hearing PRIOR to its conclusion. I personally find this unacceptable.”</blockquote><p class="src">PSC REF# 370949 · 2018–2019 review</p><p><b>Why it fits.</b> The complaint is about the hearing, not the line.</p></div>
+</div>
+<div class="item">
+<h3>The 2021 reopening</h3>
+<p class="prev">44 of 1,129 filings (4%)</p>
+<p><b>Definition.</b> The request to rescind and reopen the permit, or how the PSC handled it.</p>
+<p><b>What it means.</b> Specific to 2021–2022 filings.</p>
+<div class="ex"><blockquote>“I object to the Wisconsin Public Service Commission taking action on the Applicant&#x27;s request”</blockquote><p class="src">PSC REF# 415708 · 2021–2022 reopening</p><p><b>Why it fits.</b> Objects to the PSC acting on the applicants' 2021 request.</p></div>
+</div>
+</section>
+<section id="tie">
+<h2><span class="n">4</span>Tie to the land, and claimed identity</h2>
+<p>Two fields describe the writer. <b>Tie to the land</b> is the writer's stated relationship to the land along the route. <b>Claimed identity</b> is who the writer says they are (resident, farmer, ratepayer, parent). They are different questions: a ratepayer in Madison has an identity but no tie to the route. Both are self-reported: nothing is mapped from addresses, so a neighbour who never says where they live is coded <i>None stated</i>.</p><div class="kc"><h4>How it was determined</h4><p>One or more of seven values, with the rule "the writer's stated connection to the land along the route". For the analysis, filings with several ties are put in the closest one: on or next to the route, then near the route, then region (which includes family history and representing an area), then visitor, then none stated.</p></div>
+<div class="item">
+<h3>Land on or next to the route</h3>
+<p class="prev">164 of 1,129 filings (15%)</p>
+<p><b>Definition.</b> The line would cross or border land the writer owns or farms.</p>
+<p><b>What it means.</b> The hosts of the line.</p>
+<div class="ex"><blockquote>“The CHC transmission line would run through our organic farm”</blockquote><p class="src">PSC REF# 356658 · 2018–2019 review</p><p><b>Why it fits.</b> The line crosses the writer's land.</p></div>
+</div>
+<div class="item">
+<h3>Lives near the route</h3>
+<p class="prev">133 of 1,129 filings (12%)</p>
+<p><b>Definition.</b> Lives close to the route but the line does not cross their land.</p>
+<p><b>What it means.</b> Neighbours: they see and live with the line without hosting it.</p>
+<div class="ex"><blockquote>“I will live within 100feet of this power line in Mount Horeb.”</blockquote><p class="src">PSC REF# 354761 · 2018–2019 review</p><p><b>Why it fits.</b> Close to the line, with no claim that it crosses the writer's property.</p></div>
+<div class="watch"><b>Watch for.</b> "Within 100 feet" could also be read as next to the route. The boundary between the first two values depends on whether the writer says the line touches their land.</div>
+</div>
+<div class="item">
+<h3>Lives in the region</h3>
+<p class="prev">360 of 1,129 filings (32%)</p>
+<p><b>Definition.</b> Lives in the wider area (southwest Wisconsin, the Driftless) with no closer tie.</p>
+<p><b>What it means.</b> The regional public.</p>
+<div class="ex"><blockquote>“I have lived in the Driftless Area for 30 years.”</blockquote><p class="src">PSC REF# 371536 · 2018–2019 review</p><p><b>Why it fits.</b> A regional resident with no stated tie to the route itself.</p></div>
+</div>
+<div class="item">
+<h3>Family history on the land</h3>
+<p class="prev">81 of 1,129 filings (7%)</p>
+<p><b>Definition.</b> Family roots on land in the area.</p>
+<p><b>What it means.</b> Often paired with a heritage argument.</p>
+<div class="ex"><blockquote>“This land has been in my family since the 1880&#x27;s.”</blockquote><p class="src">PSC REF# 370786 · 2018–2019 review</p><p><b>Why it fits.</b> Multi-generation family land.</p></div>
+</div>
+<div class="item">
+<h3>Visits or recreates in the area</h3>
+<p class="prev">88 of 1,129 filings (8%)</p>
+<p><b>Definition.</b> Comes to the area to hike, fish, camp or tour.</p>
+<p><b>What it means.</b> Visitors.</p>
+<div class="ex"><blockquote>“I love camping and hiking at the many parks and beautiful spaces in the Driftless region.”</blockquote><p class="src">PSC REF# 371333 · 2018–2019 review</p><p><b>Why it fits.</b> A visitor's tie.</p></div>
+</div>
+<div class="item">
+<h3>Represents an affected area</h3>
+<p class="prev">74 of 1,129 filings (7%)</p>
+<p><b>Definition.</b> Writes as an official for an affected town, school district or other body.</p>
+<p><b>What it means.</b> Elected officials and boards.</p>
+<div class="ex"><blockquote>“As Village President of Mount Horeb, I know I speak for a large portion of our community.”</blockquote><p class="src">PSC REF# 370906 · 2018–2019 review</p><p><b>Why it fits.</b> Writes for the village, not as a private resident.</p></div>
+</div>
+<div class="item">
+<h3>None stated</h3>
+<p class="prev">495 of 1,129 filings (44%)</p>
+<p><b>Definition.</b> Says nothing about where they live or how they relate to the land.</p>
+<p><b>What it means.</b> The largest group. It mixes distant residents with neighbours who did not mention where they live.</p>
+<div class="ex"><blockquote>“I am a member owner of Vernon Electric co-op”</blockquote><p class="src">PSC REF# 370045 · 2018–2019 review</p><p><b>Why it fits.</b> States an identity (ratepayer) but no tie to the land, so Claimed identity is Ratepayer and the tie is None stated.</p></div>
+</div>
+</section>
+<section id="issues">
+<h2><span class="n">5</span>Issue codes: mentioned and primary</h2>
+<p>Each filing gets a set of issue codes from the 46-code list. A code is <b>mentioned</b> if the filing makes a real point about it. Exactly one code is <b>primary</b>: the issue the filing stresses most. Mentions show how widely an argument is shared; the primary issue shows what a filing is mainly about.</p><div class="kc"><h4>How it was determined</h4><p>The rule for mentions: "each other issue the filing makes a real point about (at least a sentence of argument). Do NOT add codes for passing words or lists of grievances; most filings have 1-6 codes." The rule for primary: "the ONE issue the filing stresses most", which in practice means the issue given the most words.</p></div>
+<div class="item">
+<h3>A clear primary issue</h3>
+<div class="ex"><blockquote>“Our town and surrounding towns will lose residents which will lead to lost funding for the local public schools already struggling to make ends meet.”</blockquote><p class="src">PSC REF# 370940 · 2018–2019 review</p><p><b>Why it fits.</b> One argument, so one code (Local finances and community vitality), which is also the primary.</p></div>
+</div>
+<div class="item">
+<h3>A list of grievances</h3>
+<div class="ex"><blockquote>“I am opposed for many reasons, including lack of proof of necessity for the project, unpleasing aesthetic influence to the landscape, health concerns for ALL living things, and the negative effects that this will have on property values throughout the impacted area.”</blockquote><p class="src">PSC REF# 371147 · 2018–2019 review</p><p><b>Why it fits.</b> Four issues in one sentence. The model coded all four (need, landscape, health, property values) and made need primary because it comes first.</p></div>
+<div class="watch"><b>Watch for.</b> This is exactly the "list of grievances" the rule says not to code. The model often codes every item in such a list, which inflates mention counts for short filings. Hand coders should agree whether a list item counts as a mention, and how to choose a primary when the items get equal weight (first-listed is the model's habit).</div>
+</div>
+</section>
+<section id="need">
+<h2><span class="n">6</span>Issue codes that need judgment: need and energy</h2>
+<p>Five codes all touch on whether the line should exist, and they are easy to confuse. The difference is the <i>argument</i>: the line is not needed; something else would do the job; it will soon be obsolete; someone else decided it was needed; or the PSC will not hear the question.</p>
+<div class="item">
+<h3>Need questioned</h3>
+<p class="prev">Mentioned in 650 of 1,129 filings (58%); the primary issue in 365</p>
+<p><b>Definition.</b> The line is unnecessary, or demand is flat or falling</p>
+<p><b>What it means.</b> The line is not necessary.</p>
+<div class="ex"><blockquote>“The electrical use in the midwest has remained flat for a significant period of time and does not indicate that we need any increase of electrical power.”</blockquote><p class="src">PSC REF# 353681 · 2018–2019 review</p><p><b>Why it fits.</b> Argues demand does not justify the line.</p></div>
+<p><b>Not to be confused with.</b> Non-wires alternatives (do something else instead). Many filings make both arguments; code both only if both are argued.</p>
+</div>
+<div class="item">
+<h3>Non-wires and named alternatives</h3>
+<p class="prev">Mentioned in 387 of 1,129 filings (34%); the primary issue in 56</p>
+<p><b>Definition.</b> Local solar, storage, efficiency or demand response, or a named alternative such as the PSC staff low-voltage option</p>
+<p><b>What it means.</b> Something other than this line should be done: efficiency, local solar, storage, or a named option such as the PSC staff's cheaper rebuild alternative.</p>
+<div class="ex"><blockquote>“perhaps money spent on this line would be better invested in clean energy work. My household has recently benefited from a rebate from Focus on Energy for a rooftop solar installation.”</blockquote><p class="src">PSC REF# 370525 · 2018–2019 review</p><p><b>Why it fits.</b> Proposes local clean energy in place of the line.</p></div>
+</div>
+<div class="item">
+<h3>Timing and technological change</h3>
+<p class="prev">Mentioned in 90 of 1,129 filings (8%); the primary issue in 15</p>
+<p><b>Definition.</b> Storage or cheaper renewables will soon make the line obsolete; wait or re-study</p>
+<p><b>What it means.</b> Technology is changing fast, so wait or re-study.</p>
+<div class="ex"><blockquote>“At the rate electric storage capacity and power generation technology are advancing I think it would be wise to take a wait-and-see approach on a project of this magnitude.”</blockquote><p class="src">PSC REF# 370701 · 2018–2019 review</p><p><b>Why it fits.</b> The argument is about timing: the line may be obsolete soon.</p></div>
+<p><b>Not to be confused with.</b> Need questioned (not needed now). Here the claim is that it will stop being needed.</p>
+</div>
+<div class="item">
+<h3>Regional planning</h3>
+<p class="prev">Mentioned in 32 of 1,129 filings (3%); the primary issue in 2</p>
+<p><b>Definition.</b> MISO planning, the MVP portfolio, who decided the line was needed</p>
+<p><b>What it means.</b> Who decided the line was needed: MISO, its portfolio of regional projects.</p>
+<div class="ex"><blockquote>“I am not interested in having private for-profit companies dictate a plan to us.”</blockquote><p class="src">PSC REF# 370803 · 2018–2019 review</p><p><b>Why it fits.</b> Objects to who planned the line, though without naming MISO.</p></div>
+<div class="watch"><b>Watch for.</b> Only 2 filings make this primary. Commenters rarely name MISO or its planning process, which is itself a finding: the body that decided need is almost invisible in the record.</div>
+</div>
+<div class="item">
+<h3>Scope of review</h3>
+<p class="prev">Mentioned in 18 of 1,129 filings (2%); the primary issue in 8</p>
+<p><b>Definition.</b> Issues the PSC would not consider, e.g. need settled in MISO planning</p>
+<p><b>What it means.</b> The forum will not consider an issue, e.g. need already settled elsewhere.</p>
+<div class="ex"><blockquote>“The draft produced by RUS assumes that the transmission line must be built and does not fully and fairly evaluate all reasonable alternatives.”</blockquote><p class="src">PSC REF# 355741 · 2018–2019 review</p><p><b>Why it fits.</b> Says the review was framed so that the build-or-not question was off the table.</p></div>
+</div>
+<div class="item">
+<h3>Generation source</h3>
+<p class="prev">Mentioned in 53 of 1,129 filings (5%); the primary issue in 5</p>
+<p><b>Definition.</b> What the line carries; valence: pro-wind / anti-wind / disputes that it carries wind</p>
+<p><b>What it means.</b> What the line would carry, with a direction: pro-wind, anti-wind, or disputing that it carries wind.</p>
+<div class="ex"><blockquote>“The claim that the line will carry clean energy ( solar and wind ) is a convenient way to make this project sound environmentally friendly.”</blockquote><p class="src">PSC REF# 371559 · 2018–2019 review</p><p><b>Why it fits.</b> Disputes that the line carries clean power.</p></div>
+<div class="ex"><blockquote>“it will help strengthen the grid and get wind and solar energy”</blockquote><p class="src">PSC REF# 353685 · 2018–2019 review</p><p><b>Why it fits.</b> The opposite direction: carrying wind is a reason to support.</p></div>
+<div class="watch"><b>Watch for.</b> The codebook asks for a direction (valence), but no field records it. These codes therefore mix arguments for and against the line.</div>
+</div>
+<div class="item">
+<h3>Climate and renewables</h3>
+<p class="prev">Mentioned in 109 of 1,129 filings (10%); the primary issue in 20</p>
+<p><b>Definition.</b> Climate or clean energy; valence: supports line / supports alternatives</p>
+<p><b>What it means.</b> Climate or clean energy, either as a reason to build the line or as a reason to do something else.</p>
+<div class="ex"><blockquote>“Our financial resources should be investors in increasing local generation of renewable energy, not expanding fossil fuel infrastructure.”</blockquote><p class="src">PSC REF# 370045 · 2018–2019 review</p><p><b>Why it fits.</b> Climate used against the line: invest in local renewables instead.</p></div>
+<div class="ex"><blockquote>“I support the line because I used a multi attribute decision tool”</blockquote><p class="src">PSC REF# 370731 · 2018–2019 review</p><p><b>Why it fits.</b> Climate and renewables weighed in favour of the line.</p></div>
+<div class="watch"><b>Watch for.</b> Same valence problem as Generation source.</div>
+</div>
+</section>
+<section id="cost">
+<h2><span class="n">7</span>Issue codes that need judgment: cost</h2>
+<p>Three cost codes separate what the line costs <i>me</i>, who profits, and whether the split of costs and benefits is fair. The third overlaps with the Distributive frame, but one is a topic and the other is a kind of claim.</p>
+<div class="item">
+<h3>Ratepayer bills</h3>
+<p class="prev">Mentioned in 278 of 1,129 filings (25%); the primary issue in 28</p>
+<p><b>Definition.</b> Effect on customers&#x27; bills</p>
+<p><b>What it means.</b> The effect on electricity bills.</p>
+<div class="ex"><blockquote>“I oppose the Cardinal Hickory Creek expansion transmission line because of likely increases on my electric bill”</blockquote><p class="src">PSC REF# 370271 · 2018–2019 review</p><p><b>Why it fits.</b> A direct bill argument.</p></div>
+</div>
+<div class="item">
+<h3>Utility profit</h3>
+<p class="prev">Mentioned in 218 of 1,129 filings (19%); the primary issue in 18</p>
+<p><b>Definition.</b> Return on equity, shareholders, profit motive</p>
+<p><b>What it means.</b> The utilities' guaranteed return, shareholders, the profit motive.</p>
+<div class="ex"><blockquote>“The only one that will benefit is the owners with a guaranteed return of 10% per year.”</blockquote><p class="src">PSC REF# 371734 · 2018–2019 review</p><p><b>Why it fits.</b> The argument is that the line exists for profit.</p></div>
+</div>
+<div class="item">
+<h3>Cost allocation</h3>
+<p class="prev">Mentioned in 124 of 1,129 filings (11%); the primary issue in 9</p>
+<p><b>Definition.</b> Who pays vs who benefits; power sent elsewhere; a community becoming a hub for lines and substations</p>
+<p><b>What it means.</b> Who pays against who benefits; power sent elsewhere; one community becoming a hub for lines.</p>
+<div class="ex"><blockquote>“This is not a fair deal if we are paying for it but getting no benefit”</blockquote><p class="src">PSC REF# 371502 · 2018–2019 review</p><p><b>Why it fits.</b> Pays without benefiting: the allocation argument in one sentence.</p></div>
+<div class="ex"><blockquote>“we have already far surpassed our share of this public burden.”</blockquote><p class="src">PSC REF# 356161 · 2018–2019 review</p><p><b>Why it fits.</b> Broadened in codebook v3 to cover a community or family that has already hosted more than its share.</p></div>
+<p><b>Not to be confused with.</b> Ratepayer bills (the size of the bill) and Utility profit (who gains). Cost allocation is about the <i>mismatch</i>.</p>
+</div>
+</section>
+<section id="place">
+<h2><span class="n">8</span>Issue codes that need judgment: place-based harms</h2>
+<p>Most place codes are easy to spot (farms, wildlife, water). These four are not, because they describe harms that are indirect or not physical.</p>
+<div class="item">
+<h3>Project-pending harm</h3>
+<p class="prev">Mentioned in 27 of 1,129 filings (2%); the primary issue in 9</p>
+<p><b>Definition.</b> Harm from the proposal before any decision, e.g. homes that cannot sell</p>
+<p><b>What it means.</b> Harm that has already happened because the project was proposed, before any decision.</p>
+<div class="ex"><blockquote>“We have already lost 2 potential home buyers”</blockquote><p class="src">PSC REF# 361135 · 2018–2019 review</p><p><b>Why it fits.</b> The harm is happening now, while the case is pending.</p></div>
+<p><b>Not to be confused with.</b> Property values (the long-run effect once the line is built).</p>
+</div>
+<div class="item">
+<h3>Local finances and community vitality</h3>
+<p class="prev">Mentioned in 59 of 1,129 filings (5%); the primary issue in 9</p>
+<p><b>Definition.</b> Lost tax revenue for towns, counties, schools; school enrollment and closures; viability of small communities</p>
+<p><b>What it means.</b> Lost tax base, school enrollment, small towns emptying out.</p>
+<div class="ex"><blockquote>“Our town and surrounding towns will lose residents which will lead to lost funding for the local public schools already struggling to make ends meet.”</blockquote><p class="src">PSC REF# 370940 · 2018–2019 review</p><p><b>Why it fits.</b> The harm is to the community's finances and future, not to one household.</p></div>
+</div>
+<div class="item">
+<h3>Heritage and community identity</h3>
+<p class="prev">Mentioned in 58 of 1,129 filings (5%); the primary issue in 9</p>
+<p><b>Definition.</b> Family history on the land, Driftless culture, Amish communities, Native American and other cultural sites</p>
+<p><b>What it means.</b> Family history, Driftless culture, Amish communities, Native American and other cultural sites.</p>
+<div class="ex"><blockquote>“Throughout the old lead mine district there exist early 19th century out buildings that require more study to understand their uses. There are numerous Native American sites and remains of villages. Native American lead miners and smelters of the early 19th century had a taboo against mining underground, so they mined along hills. These remains have not been well studied and should not be disturbed.”</blockquote><p class="src">PSC REF# 356580 · 2018–2019 review</p><p><b>Why it fits.</b> Historic and Native American sites.</p></div>
+<p><b>Not to be confused with.</b> The Recognition frame. Heritage is a topic and Recognition a kind of claim; a heritage argument is usually, but not always, a recognition claim.</p>
+</div>
+<div class="item">
+<h3>Private conservation investment</h3>
+<p class="prev">Mentioned in 25 of 1,129 filings (2%); the primary issue in 2</p>
+<p><b>Definition.</b> Restoration work by landowners or groups that the line would undo</p>
+<p><b>What it means.</b> Restoration that landowners or groups have paid for and the line would undo.</p>
+<div class="ex"><blockquote>“In my case, I have restored 60 acres to tall grass prairie and oak woodland, largely at my own expense in dollars and time. The work of my neighbors and myself benefits everyone in the state and region. Placing a clearcut, large corridor through Vermont township, particularly when highway 151 serves as an alternate route, will do tremendous damage to this fragile patchwork, destroying years of work and dedication of hundreds of residents.”</blockquote><p class="src">PSC REF# 354764 · 2018–2019 review</p><p><b>Why it fits.</b> Private investment in habitat that the line would cut through.</p></div>
+<p><b>Not to be confused with.</b> Wildlife and habitat (the species themselves).</p>
+</div>
+</section>
+<section id="process">
+<h2><span class="n">9</span>Issue codes that need judgment: process</h2>
+<p>The process family has the most codes and the finest distinctions. They matter because the 2021 comments are dominated by them. The question to ask is <i>which part</i> of the process the filing complains about.</p>
+<div class="item">
+<h3>Notice and outreach</h3>
+<p class="prev">Mentioned in 8 of 1,129 filings (0.7%); the primary issue in 3</p>
+<p><b>Definition.</b> Learning of the project late or not at all; notice limited to nearby landowners</p>
+<p><b>What it means.</b> Learning of the project late, or notice limited to nearby landowners.</p>
+<div class="ex"><blockquote>“since only landowners living within a few hundred feet of the proposed lines have been notified about the project”</blockquote><p class="src">PSC REF# 356364 · 2018–2019 review</p><p><b>Why it fits.</b> Notice reached only the closest landowners.</p></div>
+</div>
+<div class="item">
+<h3>Information access</h3>
+<p class="prev">Mentioned in 11 of 1,129 filings (1.0%); the primary issue in 2</p>
+<p><b>Definition.</b> Documents hard to find or unclear; questions unanswered</p>
+<p><b>What it means.</b> Documents hard to find or unclear; questions unanswered.</p>
+<div class="ex"><blockquote>“So far, all the maps I have seen have been vague, including only the bare necessities. It would be a service to the public and especially those evaluating the proposed routes and the project as a whole, to have better tools in the form of detailed, accurate maps. The only reason I can fathom for the lack of good maps is a desire to keep us all as poorly informed as possible. Please improve the maps.”</blockquote><p class="src">PSC REF# 364151 · 2018–2019 review</p><p><b>Why it fits.</b> The complaint is that the public cannot read the documents.</p></div>
+</div>
+<div class="item">
+<h3>Participation logistics</h3>
+<p class="prev">Mentioned in 15 of 1,129 filings (1%); the primary issue in 2</p>
+<p><b>Definition.</b> Comment windows, filing and decision deadlines, hearing time, place, format, speaking limits</p>
+<p><b>What it means.</b> Comment windows, deadlines, hearing times, places and formats.</p>
+<div class="ex"><blockquote>“This issue has been pushed through at lightening speed”</blockquote><p class="src">PSC REF# 415773 · 2021–2022 reopening</p><p><b>Why it fits.</b> Too little time to take part.</p></div>
+</div>
+<div class="item">
+<h3>Responsiveness to comments</h3>
+<p class="prev">Mentioned in 17 of 1,129 filings (2%); the primary issue in 8</p>
+<p><b>Definition.</b> Whether comments will be read, answered or considered</p>
+<p><b>What it means.</b> Whether comments are read and considered.</p>
+<div class="ex"><blockquote>“Does what the last people have to say not matter?”</blockquote><p class="src">PSC REF# 370949 · 2018–2019 review</p><p><b>Why it fits.</b> Asks whether the hearing testimony was actually heard.</p></div>
+</div>
+<div class="item">
+<h3>Democratic accountability</h3>
+<p class="prev">Mentioned in 42 of 1,129 filings (4%); the primary issue in 7</p>
+<p><b>Definition.</b> Decisions by unelected officials; whether the weight of public opposition should count; who represents the public</p>
+<p><b>What it means.</b> Unelected deciders; whether the weight of public opposition should count; who represents the public.</p>
+<div class="ex"><blockquote>“despite the unprecedented opposition to it that was communicated by the affected communities and their public representatives.”</blockquote><p class="src">PSC REF# 415845 · 2021–2022 reopening</p><p><b>Why it fits.</b> Argues that the scale of opposition should have decided the case.</p></div>
+<p><b>Not to be confused with.</b> Responsiveness (were we heard?). Accountability asks whether being heard should change the outcome.</p>
+</div>
+<div class="item">
+<h3>Predetermined outcome</h3>
+<p class="prev">Mentioned in 32 of 1,129 filings (3%); the primary issue in 3</p>
+<p><b>Definition.</b> Belief that approval is a formality and input changes nothing</p>
+<p><b>What it means.</b> Approval is a formality; input changes nothing.</p>
+<div class="ex"><blockquote>“The PSC is ready to rubber stamp this project as they have every transmission project placed in front of them.”</blockquote><p class="src">PSC REF# 352738 · 2018–2019 review</p><p><b>Why it fits.</b> The decision is already made.</p></div>
+<div class="watch"><b>Watch for.</b> PSC REF# 415637 is coded with this code but only says the permit "never should have been authorized"; that is an argument about the outcome, not a claim that it was decided in advance.</div>
+</div>
+<div class="item">
+<h3>Impartiality and conflicts of interest</h3>
+<p class="prev">Mentioned in 93 of 1,129 filings (8%); the primary issue in 57</p>
+<p><b>Definition.</b> Bias, recusal, ex parte contact</p>
+<p><b>What it means.</b> Bias, recusal, private contacts between deciders and parties.</p>
+<div class="ex"><blockquote>“Chair Valcq and Commissioner Nowak have been tainted”</blockquote><p class="src">PSC REF# 415770 · 2021–2022 reopening</p><p><b>Why it fits.</b> Asks named commissioners to step aside.</p></div>
+<p><b>Not to be confused with.</b> Trust in the utility or regulator (general distrust, not tied to a specific conflict).</p>
+</div>
+<div class="item">
+<h3>Trust in the utility or regulator</h3>
+<p class="prev">Mentioned in 36 of 1,129 filings (3%); the primary issue in 4</p>
+<p><b>Definition.</b> General distrust or trust, not tied to a specific procedure</p>
+<p><b>What it means.</b> General trust or distrust, not tied to a specific procedure.</p>
+<div class="ex"><blockquote>“If the PSC approves the construction of this transmission line, it will confirm my belief that they are not at all concerned about the people or the landscape of S.W Wisconsin.”</blockquote><p class="src">PSC REF# 370720 · 2018–2019 review</p><p><b>Why it fits.</b> Distrust of the regulator in general.</p></div>
+</div>
+<div class="item">
+<h3>Forum and procedure for reopening</h3>
+<p class="prev">Mentioned in 79 of 1,129 filings (7%); the primary issue in 31</p>
+<p><b>Definition.</b> Courts vs PSC; how a rehearing should run</p>
+<p><b>What it means.</b> Which body should decide the 2021 question (courts or PSC) and how a rehearing should run.</p>
+<div class="ex"><blockquote>“The Court, not the Public Service Commission, should decide whether to rescind the CPCN”</blockquote><p class="src">PSC REF# 415662 · 2021–2022 reopening</p><p><b>Why it fits.</b> The most common 2021 argument, often joining the conservation groups' filing.</p></div>
+</div>
+<div class="item">
+<h3>Construction during litigation</h3>
+<p class="prev">Mentioned in 11 of 1,129 filings (1.0%); the primary issue in 3</p>
+<p><b>Definition.</b> Building before legal challenges resolve; sunk costs</p>
+<p><b>What it means.</b> Building before legal challenges are resolved.</p>
+<div class="ex"><blockquote>“have pressed on with the construction of the CHC line.”</blockquote><p class="src">PSC REF# 433989 · 2021–2022 reopening</p><p><b>Why it fits.</b> From a state legislator: construction continued while the refuge crossing was blocked in federal court.</p></div>
+</div>
+<div class="item">
+<h3>Local land-use plans and local control</h3>
+<p class="prev">Mentioned in 9 of 1,129 filings (0.8%); the primary issue in 0</p>
+<p><b>Definition.</b> Conflict with town or county land-use plans; loss of local say over land use</p>
+<p><b>What it means.</b> Conflict with town or county plans; loss of local say.</p>
+<div class="ex"><blockquote>“The Town of Belmont&#x27;s Comprehensive Plan aspires to protect the area”</blockquote><p class="src">PSC REF# 356711 · 2018–2019 review</p><p><b>Why it fits.</b> Cites a town plan the line would conflict with.</p></div>
+</div>
+<div class="item">
+<h3>Adequacy of environmental review</h3>
+<p class="prev">Mentioned in 99 of 1,129 filings (9%); the primary issue in 17</p>
+<p><b>Definition.</b> Gaps in the EIS: species inventories, wetland hydrology, undergrounding analysis</p>
+<p><b>What it means.</b> Gaps in the environmental impact statement.</p>
+<div class="ex"><blockquote>“In the environmental report for the Cardinal-Hickory line the underground option was hand-waved away as too expensive without any substantive analysis.”</blockquote><p class="src">PSC REF# 369123 · 2018–2019 review</p><p><b>Why it fits.</b> Names a specific gap in the review.</p></div>
+<p><b>Not to be confused with.</b> Scope of review (the review refuses a question) and Information access (the review is hard to read).</p>
+</div>
+<div class="item">
+<h3>Eminent domain and easement negotiation</h3>
+<p class="prev">Mentioned in 53 of 1,129 filings (5%); the primary issue in 3</p>
+<p><b>Definition.</b> Fairness of condemnation and land acquisition; utility conduct with landowners</p>
+<p><b>What it means.</b> Taking land by condemnation; how the utility treats landowners.</p>
+<div class="ex"><blockquote>“A private company being able to take our land! which has been in my family over 150 years!”</blockquote><p class="src">PSC REF# 356579 · 2018–2019 review</p><p><b>Why it fits.</b> The objection is to the taking itself.</p></div>
+<p><b>Not to be confused with.</b> Easement payments (how much landowners are paid).</p>
+</div>
+</section>
+<section id="comp">
+<h2><span class="n">10</span>Issue codes that need judgment: compensation and route</h2>
+<p>These codes matter for the reforms chapter because they record what hosts might accept. They are rare, so each miscoded filing moves the share a lot.</p>
+<div class="item">
+<h3>Easement payments</h3>
+<p class="prev">Mentioned in 12 of 1,129 filings (1%); the primary issue in 0</p>
+<p><b>Definition.</b> Payment to landowners, including whether neighbors outside the right-of-way are compensated</p>
+<p><b>What it means.</b> Payment to landowners, including neighbours outside the right-of-way.</p>
+<div class="ex"><blockquote>“the lines will take acres of my farm with no return to me.”</blockquote><p class="src">PSC REF# 356697 · 2018–2019 review</p><p><b>Why it fits.</b> The complaint is about getting nothing for the land.</p></div>
+</div>
+<div class="item">
+<h3>Host-community benefits</h3>
+<p class="prev">Mentioned in 4 of 1,129 filings (0.4%); the primary issue in 2</p>
+<p><b>Definition.</b> Impact fees and other payments to towns and counties</p>
+<p><b>What it means.</b> Impact fees and other payments to towns and counties.</p>
+<div class="ex"><blockquote>“the Town Board feels the Town needs to use some of those funds to purchase a new fire truck.”</blockquote><p class="src">PSC REF# 524381 · 2024</p><p><b>Why it fits.</b> A 2024 letter from a host town asking to spend its environmental impact fee from the project. Almost all host-benefit filings are of this kind.</p></div>
+</div>
+<div class="item">
+<h3>Construction damage repair</h3>
+<p class="prev">Mentioned in 11 of 1,129 filings (1.0%); the primary issue in 1</p>
+<p><b>Definition.</b> Drain tile, soil compaction, fences, roads</p>
+<p><b>What it means.</b> Drain tile, soil compaction, fences, roads.</p>
+<div class="ex"><blockquote>“The harassment: cut and damaged fencing, ruts, damaged trees, helicopters, planes and unmanaged debris has been abusive.”</blockquote><p class="src">PSC REF# 370694 · 2018–2019 review</p><p><b>Why it fits.</b> Damage from building an earlier line, used as a warning.</p></div>
+</div>
+<div class="item">
+<h3>Environmental and visual mitigation</h3>
+<p class="prev">Mentioned in 15 of 1,129 filings (1%); the primary issue in 2</p>
+<p><b>Definition.</b> Restoration, offsets, tower design or other changes to reduce harm</p>
+<p><b>What it means.</b> Restoration, offsets, tower design or other changes that reduce harm.</p>
+<div class="ex"><blockquote>“You can&#x27;t &#x27;mitigate&#x27; an impact by moving the line a few miles”</blockquote><p class="src">PSC REF# 371002 · 2018–2019 review</p><p><b>Why it fits.</b> Discusses mitigation, here to reject it.</p></div>
+<div class="watch"><b>Watch for.</b> The model also applies this code to filings that only mention "environmental issues" (PSC REF# 370421). Code it only when the filing discusses a way to reduce harm.</div>
+</div>
+<div class="item">
+<h3>Specific location</h3>
+<p class="prev">Mentioned in 37 of 1,129 filings (3%); the primary issue in 9</p>
+<p><b>Definition.</b> A tower, endpoint or segment near a named home, farm or feature</p>
+<p><b>What it means.</b> A tower, endpoint or segment near a named home, farm or feature.</p>
+<div class="ex"><blockquote>“Not to mention it&#x27;s right by our high school!”</blockquote><p class="src">PSC REF# 354761 · 2018–2019 review</p><p><b>Why it fits.</b> Names a specific place near the line.</p></div>
+</div>
+</section>
+<section id="evidence">
+<h2><span class="n">11</span>Evidence type</h2>
+<p>What support the filing offers for its claims. Several types can apply. Three quarters of filings rely at least partly on values or opinion, so the more informative values are the others.</p><div class="kc"><h4>How it was determined</h4><p>One or more of six values, with the rule "kinds of support offered for the claims". The judgment calls are between Personal experience and Local knowledge, and whether a vague "studies show" counts as Data.</p></div>
+<div class="item">
+<h3>Personal experience</h3>
+<p class="prev">426 of 1,129 filings (38%)</p>
+<p><b>Definition.</b> What has happened to the writer or their family.</p>
+<p><b>What it means.</b> The writer's own life is the evidence.</p>
+<div class="ex"><blockquote>“An ATC transmission line has destroyed our Rusk county home”</blockquote><p class="src">PSC REF# 356161 · 2018–2019 review</p><p><b>Why it fits.</b> Experience with an earlier line.</p></div>
+</div>
+<div class="item">
+<h3>Local knowledge</h3>
+<p class="prev">110 of 1,129 filings (10%)</p>
+<p><b>Definition.</b> Facts about the place, known from living or working there.</p>
+<p><b>What it means.</b> The place is the subject, not the writer.</p>
+<div class="ex"><blockquote>“There are some rare prairie flowers and ants right in the path of one of the proposed routes.”</blockquote><p class="src">PSC REF# 356375 · 2018–2019 review</p><p><b>Why it fits.</b> A fact about the route that a resident would know.</p></div>
+<p><b>Not to be confused with.</b> Personal experience (what happened to me). Local knowledge is what is true of the place.</p>
+</div>
+<div class="item">
+<h3>Data or studies</h3>
+<p class="prev">228 of 1,129 filings (20%)</p>
+<p><b>Definition.</b> Numbers, studies, news reports.</p>
+<div class="ex"><blockquote>“I read in the Wall Street Journal (March 10, 2019) that a similar transmission line from Iowa to Illinois will be buried”</blockquote><p class="src">PSC REF# 369123 · 2018–2019 review</p><p><b>Why it fits.</b> A dated, findable source.</p></div>
+<div class="watch"><b>Watch for.</b> "Studies show" with no source is sometimes coded as Data. Agree whether an uncited claim counts.</div>
+</div>
+<div class="item">
+<h3>Expert or official source</h3>
+<p class="prev">200 of 1,129 filings (18%)</p>
+<p><b>Definition.</b> PSC staff, agencies, named experts.</p>
+<div class="ex"><blockquote>“Analysis by the PSC staff shows there are alternative investments”</blockquote><p class="src">PSC REF# 371671 · 2018–2019 review</p><p><b>Why it fits.</b> Cites the regulator's own staff.</p></div>
+</div>
+<div class="item">
+<h3>Legal or regulatory argument</h3>
+<p class="prev">126 of 1,129 filings (11%)</p>
+<p><b>Definition.</b> Statutes, procedure, court rulings.</p>
+<p><b>What it means.</b> Mostly 2021 filings about the courts and the PSC.</p>
+<div class="ex"><blockquote>“in order to preserve the fairness or appearance of fairness in these proceedings.”</blockquote><p class="src">PSC REF# 415662 · 2021–2022 reopening</p><p><b>Why it fits.</b> A procedural-law argument.</p></div>
+</div>
+<div class="item">
+<h3>Values or opinion only</h3>
+<p class="prev">845 of 1,129 filings (75%)</p>
+<p><b>Definition.</b> No support beyond the writer&#x27;s view.</p>
+<div class="ex"><blockquote>“it is too expensive, too intrusive, horribly ugly, and quite unnecessary.”</blockquote><p class="src">PSC REF# 370841 · 2018–2019 review</p><p><b>Why it fits.</b> Claims without support.</p></div>
+</div>
+</section>
+<section id="spec">
+<h2><span class="n">12</span>Specificity</h2>
+<p>How concrete the filing is. One value is coded. Specificity is strongly linked to length, so it is used in the regression with length held constant (write-up, 3.1).</p><div class="kc"><h4>How it was determined</h4><p>The rule: "Low = general statements only; Medium = some named places or facts; High = named sites, figures, documents or studies throughout."</p></div>
+<div class="item">
+<h3>Low</h3>
+<p class="prev">531 of 1,129 filings (47%)</p>
+<p><b>Definition.</b> General statements only.</p>
+<div class="ex"><blockquote>“I am opposed for many reasons, including lack of proof of necessity for the project, unpleasing aesthetic influence to the landscape, health concerns for ALL living things, and the negative effects that this will have on property values throughout the impacted area.”</blockquote><p class="src">PSC REF# 371147 · 2018–2019 review</p><p><b>Why it fits.</b> No named place, number or source.</p></div>
+</div>
+<div class="item">
+<h3>Medium</h3>
+<p class="prev">430 of 1,129 filings (38%)</p>
+<p><b>Definition.</b> Some named places or facts.</p>
+<div class="ex"><blockquote>“this project would impact the Driftless Area marring the landscape with 16 story tall power lines”</blockquote><p class="src">PSC REF# 415656 · 2021–2022 reopening</p><p><b>Why it fits.</b> One named place and one figure.</p></div>
+</div>
+<div class="item">
+<h3>High</h3>
+<p class="prev">168 of 1,129 filings (15%)</p>
+<p><b>Definition.</b> Named sites, figures, documents or studies throughout.</p>
+<div class="ex"><blockquote>“My family and our friends would no longer bike and hike in the five trail areas that would be impacted by the high capacity transmission lines: (1) the Round Tree Branch Trail (2) the Belmont Prairie State Natural Area (3) the Belmont Mound State Park (4) the Belmont Mound Woods State Natural Area (5) the Platteville Mound.”</blockquote><p class="src">PSC REF# 356711 · 2018–2019 review</p><p><b>Why it fits.</b> Five named sites, followed by a town plan.</p></div>
+</div>
+</section>
+<section id="req">
+<h2><span class="n">13</span>Requested action</h2>
+<p>What the filing asks the PSC to do. Several values can apply. Deny, approve, reroute and bury are straightforward. The others need judgment.</p><div class="kc"><h4>How it was determined</h4><p>One or more of ten values, with the rule "what the filing asks the PSC to do". "No specific request" is used when the filing objects without asking for anything.</p></div>
+<div class="item">
+<h3>Delay or re-study</h3>
+<p class="prev">95 of 1,129 filings (8%)</p>
+<p><b>Definition.</b> Wait, or study again before deciding.</p>
+<div class="ex"><blockquote>“require a minimum time period not less than one year”</blockquote><p class="src">PSC REF# 415841 · 2021–2022 reopening</p><p><b>Why it fits.</b> Asks for a pause.</p></div>
+</div>
+<div class="item">
+<h3>Improve the environmental review</h3>
+<p class="prev">135 of 1,129 filings (12%)</p>
+<p><b>Definition.</b> Fix or extend the environmental impact statement.</p>
+<div class="ex"><blockquote>“Please improve the maps.”</blockquote><p class="src">PSC REF# 364151 · 2018–2019 review</p><p><b>Why it fits.</b> A specific request to the reviewers.</p></div>
+</div>
+<div class="item">
+<h3>Change the process or hearing</h3>
+<p class="prev">89 of 1,129 filings (8%)</p>
+<p><b>Definition.</b> Change who decides or how.</p>
+<div class="ex"><blockquote>“Stop all PSC action now and restart the entire approval process later.”</blockquote><p class="src">PSC REF# 415643 · 2021–2022 reopening</p><p><b>Why it fits.</b> Asks for a different process.</p></div>
+</div>
+<div class="item">
+<h3>Compensation or mitigation</h3>
+<p class="prev">36 of 1,129 filings (3%)</p>
+<p><b>Definition.</b> Payment, repair or changes to reduce harm.</p>
+<p><b>What it means.</b> The reforms chapter relies on this value.</p>
+<div class="ex"><blockquote>“is requesting a waiver of use of funds received”</blockquote><p class="src">PSC REF# 524381 · 2024</p><p><b>Why it fits.</b> A town asking how it may spend project payments.</p></div>
+</div>
+<div class="item">
+<h3>Revoke or reconsider approval</h3>
+<p class="prev">56 of 1,129 filings (5%)</p>
+<p><b>Definition.</b> Undo an approval that has been given.</p>
+<p><b>What it means.</b> Only makes sense after the September 2019 approval.</p>
+<div class="ex"><blockquote>“Canceling authorIzation for construction of the CHC Power line is the right thing to do.”</blockquote><p class="src">PSC REF# 415637 · 2021–2022 reopening</p><p><b>Why it fits.</b> Welcomes revoking the permit in 2021.</p></div>
+<div class="watch"><b>Watch for.</b> The model also uses this value before any approval existed (PSC REF# 370273, 2019: "reconsidering this project", which means deny), and in 2021 for filings that ask the PSC <i>not</i> to rescind but to leave it to the courts (PSC REF# 415662). Both uses are wrong under the definition.</div>
+</div>
+</section>
+<section id="watch">
+<h2><span class="n">14</span>Decisions for hand coders</h2>
+<p>The notes above, in one place. Each is a rule to settle before or during hand coding, so that both coders apply the code the same way and the comparison with the model is fair.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Section</th><th>Code</th><th>What to settle</th></tr></thead><tbody>
+<tr><td data-l="Section">1 Justice frame</td><td data-l="Code">Distributive</td><td data-l="What to settle">The model treats Distributive as the default: it codes almost any harm to the writer this way. A beekeeper who writes that the line "will interfere with my bee activity" (PSC REF# 353255) is coded Distributive, although the filing says nothing about who benefits. A strict reading would code that None. Hand coders should decide whether Distributive needs an unfair <i>split</i>, or only a harm.</td></tr>
+<tr><td data-l="Section">1 Justice frame</td><td data-l="Code">Recognition</td><td data-l="What to settle">The line between Recognition and a landscape argument is thin. PSC REF# 370736 is coded Recognition, but it is mostly about scenery and ends "Please listen to those of us that live here", which is closer to Procedural. A workable rule: Recognition only when the filing names a group, culture or way of life, not just a place.</td></tr>
+<tr><td data-l="Section">2 Stance</td><td data-l="Code">Conditional</td><td data-l="What to settle">PSC REF# 370735 is coded Conditional because it suggests a better site, but it also says "I do not support the line being 345 kV", which rejects the project as proposed. That reads as Oppose.</td></tr>
+<tr><td data-l="Section">2 Stance</td><td data-l="Code">The 2021 rule</td><td data-l="What to settle">Two 2021 opponents who asked the PSC not to rescind (so the courts could rule) were coded Support in error (PSC REF# 415739 and 415736).</td></tr>
+<tr><td data-l="Section">3 Object of objection</td><td data-l="Code">A specific route or segment</td><td data-l="What to settle">Some filings are coded with this value just because the line crosses the writer's land, even when they oppose the whole project. Code a route or segment only when the filing distinguishes one route from another.</td></tr>
+<tr><td data-l="Section">4 Tie to the land, and claimed identity</td><td data-l="Code">Lives near the route</td><td data-l="What to settle">"Within 100 feet" could also be read as next to the route. The boundary between the first two values depends on whether the writer says the line touches their land.</td></tr>
+<tr><td data-l="Section">5 Issue codes: mentioned and primary</td><td data-l="Code">A list of grievances</td><td data-l="What to settle">This is exactly the "list of grievances" the rule says not to code. The model often codes every item in such a list, which inflates mention counts for short filings. Hand coders should agree whether a list item counts as a mention, and how to choose a primary when the items get equal weight (first-listed is the model's habit).</td></tr>
+<tr><td data-l="Section">6 Issue codes that need judgment: need and energy</td><td data-l="Code">Regional planning</td><td data-l="What to settle">Only 2 filings make this primary. Commenters rarely name MISO or its planning process, which is itself a finding: the body that decided need is almost invisible in the record.</td></tr>
+<tr><td data-l="Section">6 Issue codes that need judgment: need and energy</td><td data-l="Code">Generation source</td><td data-l="What to settle">The codebook asks for a direction (valence), but no field records it. These codes therefore mix arguments for and against the line.</td></tr>
+<tr><td data-l="Section">6 Issue codes that need judgment: need and energy</td><td data-l="Code">Climate and renewables</td><td data-l="What to settle">Same valence problem as Generation source.</td></tr>
+<tr><td data-l="Section">9 Issue codes that need judgment: process</td><td data-l="Code">Predetermined outcome</td><td data-l="What to settle">PSC REF# 415637 is coded with this code but only says the permit "never should have been authorized"; that is an argument about the outcome, not a claim that it was decided in advance.</td></tr>
+<tr><td data-l="Section">10 Issue codes that need judgment: compensation and route</td><td data-l="Code">Environmental and visual mitigation</td><td data-l="What to settle">The model also applies this code to filings that only mention "environmental issues" (PSC REF# 370421). Code it only when the filing discusses a way to reduce harm.</td></tr>
+<tr><td data-l="Section">11 Evidence type</td><td data-l="Code">Data or studies</td><td data-l="What to settle">"Studies show" with no source is sometimes coded as Data. Agree whether an uncited claim counts.</td></tr>
+<tr><td data-l="Section">13 Requested action</td><td data-l="Code">Revoke or reconsider approval</td><td data-l="What to settle">The model also uses this value before any approval existed (PSC REF# 370273, 2019: "reconsidering this project", which means deny), and in 2021 for filings that ask the PSC <i>not</i> to rescind but to leave it to the courts (PSC REF# 415662). Both uses are wrong under the definition.</td></tr>
+</tbody></table></div>
+</section>
+</main>
+</body>
+</html>
