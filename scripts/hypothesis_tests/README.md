@@ -17,6 +17,8 @@ this folder's `requirements.txt` (`.venv/bin/pip install -r scripts/hypothesis_t
 | `10_new_tests.py` | H6 legal mobilisation, H7 green vs. green, H8 institutional distrust over time, H9 non-wires alternatives. |
 | `11_h8_same_people.py` | H8 within-person check on people who commented in 2018–19 and 2021–22. |
 | `08_charts.py`, `09_make_docx.py` | Figures 1–5 and the Word file; every number in it is read from the results files. Run after 10 and 11. |
+| `12_descriptives.py` | Tables 2–6 and their paragraphs (`results/writeup/Descriptives.docx`): the record, who filed, issues, framing and requests, geography. |
+| `docx_helpers.py` | Shared Word (OOXML) helpers. |
 
 Notes: the route is traced through the towns it passes (Hickory Creek substation, Cassville, Montfort, Dodgeville,
 Barneveld, Mount Horeb, Cardinal substation), so distances are accurate only to a few miles. Census files go in
