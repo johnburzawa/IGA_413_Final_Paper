@@ -4,23 +4,7 @@ from paths import ROOT, WORK, CENSUS
 os.chdir(WORK)   # intermediate files (.pkl) live in WORK
 import pandas as pd,numpy as np,matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 OUT=ROOT+'results/writeup/'
-# 1990s statistics-textbook style: black and white, serif type, boxed plot with inward ticks,
-# no background rules, series told apart by fill and hatching rather than colour.
-plt.rcParams.update({'font.family':'Times New Roman','font.size':10,'axes.linewidth':0.8,'axes.edgecolor':'black',
-  'xtick.direction':'in','ytick.direction':'in','xtick.top':True,'ytick.right':True,'xtick.major.size':4,'ytick.major.size':4,
-  'xtick.color':'black','ytick.color':'black','hatch.linewidth':0.6,'legend.fancybox':False,
-  'legend.edgecolor':'black','legend.framealpha':1})
-B=dict(facecolor='white',edgecolor='black',hatch='////')     # series 1
-O=dict(facecolor='#8c8c8c',edgecolor='black')                # series 2
-A=dict(facecolor='black',edgecolor='black')                  # series 3
-SOLO=dict(facecolor='#bdbdbd',edgecolor='black')             # single series
-INK='black'
-def leg(ax,ncol=2):
-    # framed key above the plot, so it never covers a bar; category axis gets no tick marks
-    ax.tick_params(axis='y',length=0)
-    L=ax.legend(frameon=True,fontsize=8,borderpad=0.5,handlelength=2.2,handleheight=1.0,ncol=ncol,columnspacing=1.5,
-                loc='lower center',bbox_to_anchor=(0.5,1.03))
-    L.get_frame().set_linewidth(0.6); return L
+from chart_style import *
 d=pd.read_pickle('d2.pkl'); s=pd.read_pickle('s40.pkl'); z=pd.read_pickle('zcta.pkl')
 # ---- Fig 1: filings per 1,000 residents by distance from the route
 c=pd.read_excel(ROOT+'data/5-CE-146_Public_Comments_Analysis.xlsx',sheet_name='Comments')
@@ -33,7 +17,7 @@ x=np.arange(len(t)); ax.bar(x,t.rate,width=0.6,linewidth=0.7,**SOLO)
 for i,(r,n) in enumerate(zip(t.rate,t.n)): ax.text(i,r+0.12,(f'{r:.1f}' if r>=0.1 else f'{r:.2f}'),ha='center',va='bottom',fontsize=9,color=INK)
 ax.set_xticks(x,t.index); ax.tick_params(axis='x',length=0); ax.set_xlabel('Distance from the route (miles, ZIP area centre)'); ax.set_ylabel('Web comments per 1,000 residents')
 ax.set_ylim(0,t.rate.max()*1.18)
-fig.tight_layout(); fig.savefig(OUT+'fig1_distance.png'); plt.close()
+fig.tight_layout(); fig.savefig(OUT+'fig5_distance.png'); plt.close()
 json_t1=t
 # ---- Fig 2: who raises which place-based harm
 grp=np.where(d.farm,'Farmers, landowners & farm groups',np.where(d.cons,'Conservation groups','All other filers'))
@@ -48,7 +32,7 @@ for j,(gg,cc) in enumerate(zip(G,col)):
     for v,yv in zip(sh.loc[gg],yy): ax.text(v+0.8,yv,f'{v:.0f}',va='center',fontsize=7.5,color=INK)
 ax.set_yticks(y,[l for _,l in codes]); ax.invert_yaxis(); ax.set_xlabel('Share of filings raising the issue (%)')
 ax.set_xlim(0,58)
-leg(ax,ncol=2); fig.tight_layout(); fig.savefig(OUT+'fig2_place_harms.png'); plt.close()
+leg(ax,ncol=2); fig.tight_layout(); fig.savefig(OUT+'fig6_place_harms.png'); plt.close()
 # ---- Fig 3: what process complainants ask for
 acts=[('radical','Deny, revoke or delay'),('chg','Change the process or hearing'),('negot','Compensation, burial or reroute')]
 pg=d.proc_grievance==1; vals=pd.DataFrame({lab:[100*d.loc[pg,k].mean(),100*d.loc[~pg,k].mean()] for k,lab in acts},index=['Process grievance','No process grievance']); print(vals.round(1))
@@ -59,7 +43,7 @@ for j,(row,cc) in enumerate(zip(vals.index,[O,B])):
     for v,yv in zip(vals.loc[row],yy): ax.text(v+0.8,yv,f'{v:.0f}',va='center',fontsize=8,color=INK)
 ax.set_yticks(y,[l for _,l in acts]); ax.invert_yaxis(); ax.set_xlabel('Share of filings making the request (%)'); ax.set_xlim(0,90)
 leg(ax,ncol=2)
-fig.tight_layout(); fig.savefig(OUT+'fig3_process_requests.png'); plt.close()
+fig.tight_layout(); fig.savefig(OUT+'fig7_process_requests.png'); plt.close()
 
 # ---- Fig 4: institutional critique replaces site-specific harms in the 2021-22 reopening (H8)
 d3=pd.read_pickle('d3.pkl')
@@ -72,7 +56,7 @@ for j,(pv,lab,cc) in enumerate(per):
     for a_,b_ in zip(v,yy): ax.text(a_+0.8,b_,f'{a_:.0f}',va='center',fontsize=8,color=INK)
 ax.set_yticks(y,[l for _,l in items]); ax.invert_yaxis(); ax.set_xlabel('Share of filings raising the issue (%)'); ax.set_xlim(0,85)
 leg(ax,ncol=2)
-fig.tight_layout(); fig.savefig(OUT+'fig5_institutional_shift.png'); plt.close()
+fig.tight_layout(); fig.savefig(OUT+'fig9_institutional_shift.png'); plt.close()
 
 # ---- Fig 5: organised campaigns and the sophistication of filings (H6)
 ind=d3[d3.ind==1]
@@ -85,4 +69,4 @@ for j,(lab,df,cc) in enumerate(G5):
     for a_,b_ in zip(v,yy): ax.text(a_+0.8,b_,f'{a_:.0f}',va='center',fontsize=7.5,color=INK)
 ax.set_yticks(y,[l for _,l in m5]); ax.invert_yaxis(); ax.set_xlabel('Share of filings (%)'); ax.set_xlim(0,85)
 leg(ax,ncol=2)
-fig.tight_layout(); fig.savefig(OUT+'fig4_campaigns.png'); plt.close()
+fig.tight_layout(); fig.savefig(OUT+'fig8_campaigns.png'); plt.close()

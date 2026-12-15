@@ -128,7 +128,7 @@ H = [
        est='Rate ratio = {} per $10k without controls, {} with distance and density'.format(*re.findall(r'(\d\.\d+) \[', R[(3, 'd')]['est'])))),
    ("(e) Comment volume vs. home value", res((3, 'e'), show_extra=True)),
    ("(f) *Stance* = Support or Conditional", res((3, 'f'), verdict='Not testable.')),
-   ("(g) Comment volume vs. distance from route", res((3, 'g'), note='Holds income and density fixed. See Figure 1.'))]),
+   ("(g) Comment volume vs. distance from route", res((3, 'g'), note='Holds income and density fixed. See Figure 5.'))]),
  ("H4. Place-based harms by constituency (Susskind et al. 2022)",
   "Land value and the environment drive most opposition to energy projects. Landowners should stress property and farming; conservation groups, ecology.",
   f"Farmers and landowners (*Claimed identity*, individuals) plus agricultural organisations (*Filer type*), n = {int(base.farm.sum())}; conservation groups (*Filer type*), n = {int(base.cons.sum())}; each vs. all other filers. Issue codes from *Issues mentioned*. Logit with controls for PDF filing and the 2021 period.",
@@ -137,13 +137,13 @@ H = [
    ("(c) Farmers/landowners: *Property values*", res((4, 'c'))),
    ("(d) Conservation: *Water, soil and karst*", res((4, 'd'))),
    ("(e) Conservation: *Wildlife and habitat*", res((4, 'e'))),
-   ("(f) Conservation: *Undergrounding*", res((4, 'f')))]),
+   ("(f) Conservation: *Undergrounding*", res((4, 'f'), note='See Figure 6.'))]),
  ("H5. Procedural frustration (Susskind et al. 2022)",
   "When the public is brought in after need was settled in regional (MISO) planning, distrust grows and opponents escalate to all-or-nothing demands.",
   f"Process grievance = any of *Notice and outreach*, *Scope of review*, *Predetermined outcome* or *Responsiveness to comments* (n = {int(base.proc_grievance.sum())}) vs. none (n = {N-int(base.proc_grievance.sum()):,}). Outcome: *Requested action*. Logit with controls for specificity, PDF filing and period.",
   [("(a) Deny, revoke or delay", res((5, 'a'), verdict='**Significant, opposite to prediction.**')),
    ("(b) Compensation, burial or reroute", res((5, 'b'))),
-   ("(c) Change the process or hearing", res((5, 'c'), note='See Figure 3.'))]),
+   ("(c) Change the process or hearing", res((5, 'c'), note='See Figure 7.'))]),
  ("H6. Coordinated legal mobilisation (beyond both papers)",
   "Opposition is organised: regional non-profits and their lawyers turn local concerns into legal campaigns, and individual commenters repeat their arguments. This is mobilisation from above, not isolated local objection.",
   f"Conservation groups (n = {int(base.cons.sum())}) vs. individuals (n = {int(base.ind.sum()):,}) on *Specificity* and *Evidence type*. An individual has a campaign tie if the filing is a form letter, endorses another filing (*Joins another filing*), or shares 10 or more eight-word passages with an advocacy group's earlier filing. Logit with controls for PDF filing and period.",
@@ -151,7 +151,7 @@ H = [
    ("(b) Same: legal or regulatory argument", res((6, 'b'))),
    ("(c) Same: expert source or data", res((6, 'c'))),
    ("(d) Individual filings with a campaign tie (all filings, form-letter copies included)", res((6, 'd'), verdict='Descriptive.')),
-   ("(e) Individuals with vs. without a campaign tie: legal argument", res((6, 'e'), note='See Figure 4.')),
+   ("(e) Individuals with vs. without a campaign tie: legal argument", res((6, 'e'), note='See Figure 8.')),
    ("(f) Same: *Specificity* = High", res((6, 'f')))]),
  ("H7. “Green vs. green” conflict (beyond both papers)",
   "Environmentalists who back decarbonisation oppose this line to protect the wildlife refuge and the Driftless landscape: a trade-off between values, not hostility to renewables.",
@@ -169,7 +169,7 @@ H = [
    ("(d) Any site-specific harm", res((8, 'd'))),
    ("(e) Institutional share of all institutional and site codes", res((8, 'e'))),
    (f"(f) Same {pn} people: any institutional critique", panel_res('inst', '')),
-   (f"(g) Same {pn} people: any site-specific harm", panel_res('site', '') + ' See Figure 5.')]),
+   (f"(g) Same {pn} people: any site-specific harm", panel_res('site', '') + ' See Figure 9.')]),
  ("H9. Technological obsolescence and non-wires alternatives (beyond both papers)",
   "Opponents argue that the 2011 MISO need forecast is out of date and that local solar, storage and efficiency make a long-distance line unnecessary. Technically or economically minded filers should lead this argument rather than land-use complaints.",
   f"Experts, ratepayers and business owners (*Claimed identity*) plus clean-energy or business groups (*Filer type*), n = {int(base.techid.sum())}, vs. all other filers. Logit with controls for specificity, PDF filing and period.",
@@ -272,19 +272,19 @@ F5 = ("The longer the case ran, the more opposition turned from the land to the 
       "remove a source of conflict that arises from the process itself.")
 
 figs = (head("Findings worth discussing")
-        + figure("fig1_distance.png", 1, "Web comments per 1,000 residents, by distance of the commenter's ZIP area from the route.")
+        + figure("fig5_distance.png", 5, "Web comments per 1,000 residents, by distance of the commenter's ZIP area from the route.")
         + fnote("*Notes:* All 1,111 web forms with a ZIP code (form-letter copies counted, since each is a separate filer), ZIP areas in Wisconsin and Iowa. Residents from ACS 2017–21.")
         + body(F1)
-        + figure("fig2_place_harms.png", 2, "Share of filings raising each place-based issue, by type of filer.")
+        + figure("fig6_place_harms.png", 6, "Share of filings raising each place-based issue, by type of filer.")
         + fnote(f"*Notes:* Model-coded filings, form letters counted once (n = {N:,}). Farmers and landowners are individuals who claim either identity; farm groups are agricultural organisations.")
         + body(F2)
-        + figure("fig3_process_requests.png", 3, "Requests made by filers with and without a procedural grievance.")
+        + figure("fig7_process_requests.png", 7, "Requests made by filers with and without a procedural grievance.")
         + fnote("*Notes:* Procedural grievance = the filing raises notice and outreach, scope of review, predetermined outcome or responsiveness to comments. A filing can make several requests.")
         + body(F3)
-        + figure("fig4_campaigns.png", 4, "Specificity and kinds of evidence, for individuals with and without a tie to an organised campaign, and for conservation groups.")
+        + figure("fig8_campaigns.png", 8, "Specificity and kinds of evidence, for individuals with and without a tie to an organised campaign, and for conservation groups.")
         + fnote("*Notes:* Form letters counted once. Campaign tie = form letter, endorses another filing, or repeats 10 or more eight-word passages of an advocacy group's earlier filing.")
         + body(F4)
-        + figure("fig5_institutional_shift.png", 5, "Issues raised in the 2018–19 review and the 2021–22 reopening.")
+        + figure("fig9_institutional_shift.png", 9, "Issues raised in the 2018–19 review and the 2021–22 reopening.")
         + fnote("*Notes:* Form letters counted once. Institutional critique = impartiality and conflicts of interest, predetermined outcome, trust in the utility or regulator, democratic accountability or utility profit.")
         + body(F5))
 
